@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals-first Forward Deployed Engineer | techshamiks555</title>
+<meta name="description" content="Deploys agents inside enterprise systems, proves they work with a calibrated judge and a CI regression gate, and turns failures into training data and environments.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Evals-first Forward Deployed Engineer | techshamiks555">
+<meta property="og:description" content="Deploys agents inside enterprise systems, proves they work with a calibrated judge and a CI regression gate, and turns failures into training data and environments.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="index.html">techshamiks555</a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a href="index.html#projects">Projects</a></li>
+<li><a href="changelog/index.html">Changelog</a></li>
+<li><a href="https://github.com/techshamiks555">GitHub</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<div class="page-top">
+<h1>Evals-first Forward Deployed Engineer</h1>
+<p class="lede">Deploys agents inside enterprise systems, proves they work with a calibrated judge and a CI regression gate, and turns failures into training data and environments.</p>
+<p class="meta">Based in India, working remotely. Looking for senior remote roles.</p>
+</div>
+
+<div class="standing">
+<p><strong>Where this stands on 11 November 2026.</strong> All five projects are designs. Nothing is built and nothing is measured, so no page here shows a result. Each project page says what will be measured and what already exists elsewhere.</p>
+<dl class="key">
+<dt><span class="status status--design">Design (not built)</span></dt><dd>A design and its prior art. There is no code to run.</dd>
+<dt><span class="status status--demo">Demo on bundled data</span></dt><dd>Runs on bundled data that came from real runs.</dd>
+<dt><span class="status status--runnable">Runnable</span></dt><dd>You can run it yourself, or watch a recording of a real run.</dd>
+</dl>
+<p class="note">A dashed outline marks something planned. It turns solid when the thing exists.</p>
+</div>
+
+<h2 id="loop">The loop</h2>
+<p class="prose">I own the loop from customer environment to training signal. The five projects share one synthetic enterprise sandbox and read as a single loop.</p>
+<ol class="loop">
+<li><a href="projects/legacy-integration-sandbox/index.html">Deploy</a><span>Legacy Integration Sandbox</span></li>
+<li><a href="projects/judge-health-check/index.html">Measure</a><span>Judge Health Check</span></li>
+<li><a href="projects/agent-trace-triage/index.html">Diagnose</a><span>Agent Trace Triage</span></li>
+<li><a href="projects/context-pnl/index.html">Optimize</a><span>Context P&amp;L</span></li>
+<li><a href="projects/preference-dataset-linter/index.html">Train</a><span>Preference Dataset Linter</span></li>
+</ol>
+<p class="loop-note">Training signal from step 5 feeds the next deployment in step 1.</p>
+
+<h2 id="projects">Projects, in build order</h2>
+<ol class="projects">
+<li>
+<div class="project-head">
+<h3><a href="projects/context-pnl/index.html">Context P&amp;L</a></h3>
+<span class="status status--design">Design (not built)</span>
+</div>
+<p>No measured result yet. The design prices each component of an agent&#x27;s context: quality gained per 1,000 tokens, with intervals and a CI gate.</p>
+<p class="links"><a href="projects/context-pnl/index.html">Read the design</a></p>
+</li>
+<li>
+<div class="project-head">
+<h3><a href="projects/judge-health-check/index.html">Judge Health Check</a></h3>
+<span class="status status--design">Design (not built)</span>
+</div>
+<p>No measured result yet. The design tests whether an LLM judge still agrees with human gold labels, and fails CI when it does not.</p>
+<p class="links"><a href="projects/judge-health-check/index.html">Read the design</a></p>
+</li>
+<li>
+<div class="project-head">
+<h3><a href="projects/preference-dataset-linter/index.html">Preference Dataset Linter</a></h3>
+<span class="status status--design">Design (not built)</span>
+</div>
+<p>No measured result yet. The design audits a preference dataset for length, format and position bias and prints a one-page label.</p>
+<p class="links"><a href="projects/preference-dataset-linter/index.html">Read the design</a></p>
+</li>
+<li>
+<div class="project-head">
+<h3><a href="projects/legacy-integration-sandbox/index.html">Legacy Integration Sandbox</a></h3>
+<span class="status status--design">Design (not built)</span>
+</div>
+<p>No measured result yet. The design is a hostile enterprise in Docker Compose where an agent must build a working connector, checked by verifiers.</p>
+<p class="links"><a href="projects/legacy-integration-sandbox/index.html">Read the design</a></p>
+</li>
+<li>
+<div class="project-head">
+<h3><a href="projects/agent-trace-triage/index.html">Agent Trace Triage</a></h3>
+<span class="status status--design">Design (not built)</span>
+</div>
+<p>No measured result yet. The design labels agent failures from traces and compares failure patterns across model releases.</p>
+<p class="links"><a href="projects/agent-trace-triage/index.html">Read the design</a></p>
+</li>
+</ol>
+
+<h2 id="contact">Contact</h2>
+<p><a href="https://github.com/techshamiks555">GitHub</a></p>
+
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<p>AI agents wrote this site&#x27;s code and text under my direction and review.</p>
+<p>Last updated <time datetime="2026-11-11">11 November 2026</time>. Corrections are logged in the <a href="changelog/index.html">changelog</a>.</p>
+</div>
+</footer>
+</body>
+</html>

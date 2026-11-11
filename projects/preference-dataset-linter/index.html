@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preference Dataset Linter: Design (not built) | techshamiks555</title>
+<meta name="description" content="A command-line tool that reads a pairwise or ranked preference dataset from Hugging Face and prints a one-page label of its biases.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Preference Dataset Linter: Design (not built) | techshamiks555">
+<meta property="og:description" content="A command-line tool that reads a pairwise or ranked preference dataset from Hugging Face and prints a one-page label of its biases.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="../../index.html">techshamiks555</a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a href="../../index.html#projects">Projects</a></li>
+<li><a href="../../changelog/index.html">Changelog</a></li>
+<li><a href="https://github.com/techshamiks555">GitHub</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<div class="page-top">
+<p class="back"><a href="../../index.html#projects">All projects</a></p>
+<h1>Preference Dataset Linter</h1>
+<p class="lede">A command-line tool that reads a pairwise or ranked preference dataset from Hugging Face and prints a one-page label of its biases.</p>
+</div>
+
+<dl class="ledger">
+<dt>Status</dt>
+<dd><span class="status status--design">Design (not built)</span><span class="when">as of <time datetime="2026-11-11">11 November 2026</time></span></dd>
+<dt>Claim</dt>
+<dd><p>No measured result yet.</p>
+<p><strong>What will be measured.</strong> For three public preference datasets: length, position and format bias, annotator agreement where the dataset carries it, near-duplicate rate, ambiguity rate, refusal skew and language mix. Every cell will be reproducible from a committed command. Small effects will be reported as small.</p></dd>
+<dt>Run it</dt>
+<dd><p>Not runnable yet.</p></dd>
+</dl>
+
+<h2 id="how">How it works</h2>
+<figure>
+<ol class="flow">
+<li><strong>Read</strong><p><code>prefaudit hf://&lt;dataset&gt;</code> loads a pairwise or ranked preference dataset from Hugging Face.</p></li>
+<li><strong>Measure</strong><p>Length bias, position bias and format bias (bold, lists, emoji, links, affirmative tone). Annotator agreement where it exists. Near-duplicate rate, ambiguity rate, refusal skew, language mix.</p></li>
+<li><strong>Print</strong><p>A one-page card, a JSON file and a snippet for the dataset card.</p></li>
+</ol>
+<figcaption>Design diagram. Nothing in it is built yet.</figcaption>
+</figure>
+<div class="prose how">
+<p>Ambiguity rate counts pairs where the chosen and rejected responses are nearly the same. The first release covers three public datasets and a comparison table across them.</p><p>A second half is deferred: training reward models on raw and cleaned splits to measure whether a policy exploits the bias. That needs rented GPU time and is not planned without it.</p>
+</div>
+
+<h2 id="built-on">Built on</h2>
+<h3>Prior art</h3>
+<ul class="refs">
+<li><a href="https://arxiv.org/abs/2409.11704">From Lists to Emojis: How Format Bias Affects Model Alignment</a>. 2024. Preference models, human evaluators included, favour lists, links, bold text and emojis, and a small share of biased data is enough to inject the bias.</li>
+<li><a href="https://arxiv.org/abs/2310.03716">A Long Way to Go: Investigating Length Correlations in RLHF</a>. 2023. Response length drives much of the gain from RLHF, and reward models absorb the length preference from their training data.</li>
+<li><a href="https://arxiv.org/abs/2512.23461">Eliminating Inductive Bias in Reward Models with Information-Theoretic Guidance</a>. December 2025. Addresses length, sycophancy and format bias in reward-model training data.</li>
+<li><a href="https://arxiv.org/abs/2511.10985">When Data is the Algorithm</a>. November 2025. A systematic study of open preference-optimization datasets.</li>
+<li><a href="https://arxiv.org/abs/2509.23564">Clean First, Align Later (PrefCleanBench)</a>. 2025. Benchmarks 13 methods for cleaning noisy preference data.</li>
+<li><a href="https://arxiv.org/abs/1805.03677">The Dataset Nutrition Label</a>. 2018. The idea of a standard one-page label for a dataset.</li>
+<li><a href="https://arxiv.org/abs/2406.08673">HelpSteer2</a>. 2024. An openly licensed preference dataset, and a candidate for one of the three cards.</li>
+<li><a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/">Reward Hacking in Reinforcement Learning</a>. Lilian Weng, November 2024. Background on how reward flaws get exploited.</li>
+<li><a href="https://rlhfbook.com/">Reinforcement Learning from Human Feedback</a>. Nathan Lambert. A book on RLHF, including reward modeling.</li>
+</ul>
+<h3>Overlap</h3>
+<div class="prose">
+<p>The biases themselves are well documented in the papers above, and PrefCleanBench already compares methods that clean them. This design stops earlier: it measures and labels, and does not clean or retrain.</p><p>No existing open-source tool that prints this label from a Hugging Face dataset was confirmed on 11 November 2026. That describes what was checked, not proof that none exists.</p>
+</div>
+<p class="note">Every link in this section was opened on 11 November 2026.</p>
+
+<h2 id="risk">Main risk</h2>
+<div class="prose">
+<p>The effects may be modest, and the comparison table names other people's datasets. Every cell has to be reproducible and the wording has to stay descriptive. Without the deferred half, a label shows a bias in the data, not that a trained model exploits it.</p>
+</div>
+
+<h2 id="skills">Skills this project is designed to show</h2>
+<p class="prose">Preference data, Reward modeling, Data curation.</p>
+
+<h2 id="links">Links</h2>
+<div class="prose">
+<p>No public repository yet. It will be linked here when one exists.</p>
+</div>
+
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<p>AI agents wrote this site&#x27;s code and text under my direction and review.</p>
+<p>Last updated <time datetime="2026-11-11">11 November 2026</time>. Corrections are logged in the <a href="../../changelog/index.html">changelog</a>.</p>
+</div>
+</footer>
+</body>
+</html>

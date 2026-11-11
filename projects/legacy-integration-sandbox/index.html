@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Integration Sandbox: Design (not built) | techshamiks555</title>
+<meta name="description" content="A hostile enterprise in Docker Compose where an agent must build a working connector, checked by programmatic verifiers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Legacy Integration Sandbox: Design (not built) | techshamiks555">
+<meta property="og:description" content="A hostile enterprise in Docker Compose where an agent must build a working connector, checked by programmatic verifiers.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="wrap">
+<a class="brand" href="../../index.html">techshamiks555</a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a href="../../index.html#projects">Projects</a></li>
+<li><a href="../../changelog/index.html">Changelog</a></li>
+<li><a href="https://github.com/techshamiks555">GitHub</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<div class="page-top">
+<p class="back"><a href="../../index.html#projects">All projects</a></p>
+<h1>Legacy Integration Sandbox</h1>
+<p class="lede">A hostile enterprise in Docker Compose where an agent must build a working connector, checked by programmatic verifiers.</p>
+</div>
+
+<dl class="ledger">
+<dt>Status</dt>
+<dd><span class="status status--design">Design (not built)</span><span class="when">as of <time datetime="2026-11-11">11 November 2026</time></span></dd>
+<dt>Claim</dt>
+<dd><p>No measured result yet.</p>
+<p><strong>What will be measured.</strong> Per task, whether the connector passes contract tests, a closed-world before-and-after state diff, and security probes. A human-baseline row or a leaderboard will appear only if real, timed runs exist.</p></dd>
+<dt>Run it</dt>
+<dd><p>Not runnable yet.</p></dd>
+</dl>
+
+<h2 id="how">How it works</h2>
+<figure>
+<ol class="flow">
+<li><strong>Stand up the sandbox</strong><p>One Docker Compose file starts six systems.</p>
+<ul class="systems">
+<li>SOAP endpoint with WSDL drift</li>
+<li>Rate-limited REST API with broken cursor pagination</li>
+<li>SFTP flat-file drop</li>
+<li>Undocumented SQL schema</li>
+<li>OIDC single sign-on with a mandatory audit log</li>
+<li>ERPNext as the system of record</li>
+</ul></li>
+<li><strong>Build a connector</strong><p>An agent or a person builds an MCP server, a connector or an agent skill. A task requires idempotent writes, an audit trail and scope-limited tools.</p></li>
+<li><strong>Verify</strong><p><code>verify</code> runs contract tests, a closed-world before-and-after state diff, and security probes: prompt injection through tool output, scope creep, secret leakage.</p></li>
+</ol>
+<figcaption>Design diagram. Nothing in it is built yet.</figcaption>
+</figure>
+<div class="prose how">
+<p>Every check is programmatic. There is no LLM judge. Existing MCP test tooling and an agent security scanner are reused as graders rather than rebuilt, and an automated MCP-server generator is planned as a baseline row.</p>
+</div>
+
+<h2 id="built-on">Built on</h2>
+<h3>Prior art</h3>
+<ul class="refs">
+<li><a href="https://arxiv.org/abs/2602.11224">Agent-Diff</a>. February 2026. Enterprise API tasks graded by a state diff rather than by matching traces. The verifier idea used here.</li>
+<li><a href="https://arxiv.org/abs/2609.27571">FDE-Bench</a>. September 2026. 136 Docker, Compose and Kubernetes deployment tasks graded by programmatic checks. The name is taken, so this project does not call itself an FDE benchmark.</li>
+<li><a href="https://arxiv.org/abs/2607.14642">MCPEvol-Bench</a>. July 2026. Agents get less accurate when the MCP tools they use change. Related to the drifting SOAP contract here.</li>
+<li><a href="https://arxiv.org/pdf/2509.09734">MCP-AgentBench</a>. 2025. Agents on MCP tools, graded by an LLM judge. This design uses programmatic checks instead.</li>
+<li><a href="https://arxiv.org/abs/2507.16044">From REST to MCP (AutoMCP)</a>. 2025. Generates MCP servers from OpenAPI contracts. The planned baseline.</li>
+<li><a href="https://arxiv.org/abs/2601.11868">Terminal-Bench 2.0</a>. January 2026. 89 hard command-line tasks based on real workflows.</li>
+<li><a href="https://arxiv.org/abs/2604.00073">Terminal Agents Suffice for Enterprise Automation</a>. March 2026. Argues a terminal-only coding agent can match tool-heavy agents on enterprise tasks.</li>
+<li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for AI agents</a>. Anthropic, September 2025. Principles for designing the tools an agent calls.</li>
+</ul>
+<h3>Closest existing tools</h3>
+<ul class="refs">
+<li><a href="https://pypi.org/project/mcp-test-harness/">mcp-test-harness</a>. A pytest-style testing framework for MCP servers.</li>
+<li><a href="https://pypi.org/project/snyk-agent-scan/">snyk-agent-scan</a>. An agent supply-chain security scanner.</li>
+</ul>
+<h3>Overlap</h3>
+<div class="prose">
+<p>State-diff grading, MCP benchmarks and MCP test tooling all exist. What is different here is the environment: legacy protocols, a contract that drifts and a mandatory audit trail in one sandbox, with building the connector as the task.</p>
+</div>
+<p class="note">Every link in this section was opened on 11 November 2026.</p>
+
+<h2 id="risk">Main risk</h2>
+<div class="prose">
+<p>Scope. A full benchmark needs many tasks, timed human baselines and a leaderboard, which is weeks of work and is not planned without outside compute or funding. So this stays a design. A smaller build would be the Compose stack, the verifier, two or three tasks and one recorded agent run.</p>
+</div>
+
+<h2 id="skills">Skills this project is designed to show</h2>
+<p class="prose">MCP servers, Agent skills, Sandboxed environments, Verifiers.</p>
+
+<h2 id="links">Links</h2>
+<div class="prose">
+<p>No public repository yet. It will be linked here when one exists.</p>
+</div>
+
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<p>AI agents wrote this site&#x27;s code and text under my direction and review.</p>
+<p>Last updated <time datetime="2026-11-11">11 November 2026</time>. Corrections are logged in the <a href="../../changelog/index.html">changelog</a>.</p>
+</div>
+</footer>
+</body>
+</html>
