@@ -33,7 +33,7 @@
 
 <dl class="ledger">
 <dt>Status</dt>
-<dd><span class="status status--design">Design (not built)</span><span class="when">as of <time datetime="2026-11-11">11 November 2026</time></span></dd>
+<dd><span class="status status--design">Design (not built)</span><span class="when">as of <time datetime="2026-11-12">12 November 2026</time></span></dd>
 <dt>Claim</dt>
 <dd><p>No measured result yet.</p>
 <p><strong>What will be measured.</strong> For three public preference datasets: length, position and format bias, annotator agreement where the dataset carries it, near-duplicate rate, ambiguity rate, refusal skew and language mix. Every cell will be reproducible from a committed command. Small effects will be reported as small.</p></dd>
@@ -42,13 +42,15 @@
 </dl>
 
 <h2 id="how">How it works</h2>
-<figure>
-<ol class="flow">
+<figure class="walk">
+<input class="walk-toggle" type="checkbox" id="walk-preference-dataset-linter">
+<label class="walk-label" for="walk-preference-dataset-linter"><span class="when-off">Play the walkthrough</span><span class="when-on">Stop the walkthrough</span></label>
+<ol class="flow flow--n3">
 <li><strong>Read</strong><p><code>prefaudit hf://&lt;dataset&gt;</code> loads a pairwise or ranked preference dataset from Hugging Face.</p></li>
 <li><strong>Measure</strong><p>Length bias, position bias and format bias (bold, lists, emoji, links, affirmative tone). Annotator agreement where it exists. Near-duplicate rate, ambiguity rate, refusal skew, language mix.</p></li>
 <li><strong>Print</strong><p>A one-page card, a JSON file and a snippet for the dataset card.</p></li>
 </ol>
-<figcaption>Design diagram. Nothing in it is built yet.</figcaption>
+<figcaption>Design diagram. Nothing in it is built yet. The walkthrough steps through the plan; it is not a recording of a run.</figcaption>
 </figure>
 <div class="prose how">
 <p>Ambiguity rate counts pairs where the chosen and rejected responses are nearly the same. The first release covers three public datasets and a comparison table across them.</p><p>A second half is deferred: training reward models on raw and cleaned splits to measure whether a policy exploits the bias. That needs rented GPU time and is not planned without it.</p>
@@ -90,7 +92,7 @@
 <footer class="site-foot">
 <div class="wrap">
 <p>AI agents wrote this site&#x27;s code and text under my direction and review.</p>
-<p>Last updated <time datetime="2026-11-11">11 November 2026</time>. Corrections are logged in the <a href="../../changelog/index.html">changelog</a>.</p>
+<p>Last updated <time datetime="2026-11-12">12 November 2026</time>. Corrections are logged in the <a href="../../changelog/index.html">changelog</a>.</p>
 </div>
 </footer>
 </body>

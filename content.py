@@ -15,7 +15,7 @@ Rules this file follows (from the owner's build brief):
 SITE = {
     "display_name": "",                      # owner to supply; the GitHub handle is used until then
     "github_username": "techshamiks555",
-    "base_url": "",                          # e.g. https://techshamiks555.github.io — set once the Pages URL is final
+    "base_url": "",                          # for example https://techshamiks555.github.io; set once the Pages URL is final
     "headline": "Evals-first Forward Deployed Engineer",
     "positioning": (
         "Deploys agents inside enterprise systems, proves they work with a calibrated judge "
@@ -25,7 +25,8 @@ SITE = {
     "availability": "Based in India, working remotely. Looking for senior remote roles.",
     # Draft wording. The owner approves it by publishing, or edits it here first.
     "ai_note": "AI agents wrote this site's code and text under my direction and review.",
-    "updated": "2026-11-11",
+    "updated": "2026-11-12",
+    "projects_licence": "AGPL-3.0",       # licence of the public project repositories
     "email": "",
     "linkedin_url": "",
     "resume_path": "",
@@ -128,6 +129,7 @@ PROJECTS = [
         "slug": "context-pnl",
         "name": "Context P&L",
         "status": "design",
+        "repo_url": "",                     # public project repository; shown under Links once set
         "summary": (
             "A command-line tool and GitHub Action that price each component of an agent's context: "
             "quality gained per 1,000 tokens, with confidence intervals and a CI gate."
@@ -190,6 +192,7 @@ PROJECTS = [
         "slug": "judge-health-check",
         "name": "Judge Health Check",
         "status": "design",
+        "repo_url": "",                     # public project repository; shown under Links once set
         "summary": (
             "A command-line tool and GitHub Action that test whether an LLM judge still agrees with "
             "human gold labels, and fail CI when it does not."
@@ -257,6 +260,7 @@ PROJECTS = [
         "slug": "preference-dataset-linter",
         "name": "Preference Dataset Linter",
         "status": "design",
+        "repo_url": "",                     # public project repository; shown under Links once set
         "summary": (
             "A command-line tool that reads a pairwise or ranked preference dataset from Hugging Face "
             "and prints a one-page label of its biases."
@@ -317,6 +321,7 @@ PROJECTS = [
         "slug": "legacy-integration-sandbox",
         "name": "Legacy Integration Sandbox",
         "status": "design",
+        "repo_url": "",                     # public project repository; shown under Links once set
         "summary": (
             "A hostile enterprise in Docker Compose where an agent must build a working connector, "
             "checked by programmatic verifiers."
@@ -383,6 +388,7 @@ PROJECTS = [
         "slug": "agent-trace-triage",
         "name": "Agent Trace Triage",
         "status": "design",
+        "repo_url": "",                     # public project repository; shown under Links once set
         "summary": (
             "Labels agent failures from traces and compares failure patterns across model releases."
         ),
@@ -443,6 +449,10 @@ PROJECTS = [
 # Changelog, newest first. Corrections are logged here the day they are made.
 # --------------------------------------------------------------------------
 CHANGELOG = [
+    ("2026-11-12", [
+        "Each project page now has a walkthrough that steps through its design diagram. "
+        "It illustrates the planned flow. It is not a recording of a run.",
+    ]),
     ("2026-11-11", [
         "First version of the site: five project summaries, each labelled Design (not built).",
         "No measured results, demos or repositories are shown, because none exist yet.",

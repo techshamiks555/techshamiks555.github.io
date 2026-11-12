@@ -190,6 +190,36 @@ h3 { font-size: 1.0625rem; line-height: 1.3; font-weight: 700; margin-top: 1.6re
 .systems { list-style: none; padding: 0; margin-top: 0.7rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); gap: 0.5rem; font-size: 0.9375rem; line-height: 1.35; }
 .systems li { border: 1px dashed var(--line); border-radius: 3px; padding: 0.45rem 0.6rem; }
 
+/* ---------- walkthrough: started and stopped by the reader, no script ---------- */
+
+.walk-toggle { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.walk-label { display: inline-block; margin-bottom: 1rem; padding: 0.4em 0.85em; border: 2px solid var(--ink); border-radius: 3px; font-size: 0.9375rem; font-weight: 650; cursor: pointer; user-select: none; }
+.walk-label:hover { background: var(--wash); }
+.walk-toggle:focus-visible + .walk-label { outline: 3px solid var(--accent); outline-offset: 3px; }
+.walk-label .when-on, .walk-toggle:checked + .walk-label .when-off { display: none; }
+.walk-toggle:checked + .walk-label .when-on { display: inline; }
+.walk-toggle:checked + .walk-label { background: var(--ink); color: var(--paper); }
+
+@keyframes walk-3 { 0% { background-color: transparent; box-shadow: none; } 2.00%, 31.33% { background-color: var(--wash); box-shadow: inset 5px 0 0 var(--accent); } 33.33%, 100% { background-color: transparent; box-shadow: none; } }
+.walk-toggle:checked ~ .flow--n3 > li { animation-name: walk-3; animation-duration: 5.4s; animation-iteration-count: infinite; }
+@keyframes walk-4 { 0% { background-color: transparent; box-shadow: none; } 1.50%, 23.50% { background-color: var(--wash); box-shadow: inset 5px 0 0 var(--accent); } 25.00%, 100% { background-color: transparent; box-shadow: none; } }
+.walk-toggle:checked ~ .flow--n4 > li { animation-name: walk-4; animation-duration: 7.2s; animation-iteration-count: infinite; }
+@keyframes walk-5 { 0% { background-color: transparent; box-shadow: none; } 1.20%, 18.80% { background-color: var(--wash); box-shadow: inset 5px 0 0 var(--accent); } 20.00%, 100% { background-color: transparent; box-shadow: none; } }
+.walk-toggle:checked ~ .flow--n5 > li { animation-name: walk-5; animation-duration: 9.0s; animation-iteration-count: infinite; }
+@keyframes walk-6 { 0% { background-color: transparent; box-shadow: none; } 1.00%, 15.67% { background-color: var(--wash); box-shadow: inset 5px 0 0 var(--accent); } 16.67%, 100% { background-color: transparent; box-shadow: none; } }
+.walk-toggle:checked ~ .flow--n6 > li { animation-name: walk-6; animation-duration: 10.8s; animation-iteration-count: infinite; }
+@keyframes walk-7 { 0% { background-color: transparent; box-shadow: none; } 0.86%, 13.43% { background-color: var(--wash); box-shadow: inset 5px 0 0 var(--accent); } 14.29%, 100% { background-color: transparent; box-shadow: none; } }
+.walk-toggle:checked ~ .flow--n7 > li { animation-name: walk-7; animation-duration: 12.6s; animation-iteration-count: infinite; }
+@keyframes walk-8 { 0% { background-color: transparent; box-shadow: none; } 0.75%, 11.75% { background-color: var(--wash); box-shadow: inset 5px 0 0 var(--accent); } 12.50%, 100% { background-color: transparent; box-shadow: none; } }
+.walk-toggle:checked ~ .flow--n8 > li { animation-name: walk-8; animation-duration: 14.4s; animation-iteration-count: infinite; }
+.flow > li:nth-child(2) { animation-delay: 1.8s; }
+.flow > li:nth-child(3) { animation-delay: 3.6s; }
+.flow > li:nth-child(4) { animation-delay: 5.4s; }
+.flow > li:nth-child(5) { animation-delay: 7.2s; }
+.flow > li:nth-child(6) { animation-delay: 9.0s; }
+.flow > li:nth-child(7) { animation-delay: 10.8s; }
+.flow > li:nth-child(8) { animation-delay: 12.6s; }
+
 figcaption { color: var(--muted); font-size: 0.9375rem; margin-top: 0.8rem; }
 figure + .prose { margin-top: 1.25rem; }
 
@@ -208,7 +238,7 @@ figure + .prose { margin-top: 1.25rem; }
 @media (max-width: 34rem) { .log > li { grid-template-columns: 1fr; } }
 
 @media print {
-  .site-nav, .skip { display: none; }
+  .site-nav, .skip, .walk-label, .walk-toggle { display: none; }
   body { font-size: 11pt; }
   a { color: inherit; }
 }

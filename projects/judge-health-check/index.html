@@ -33,7 +33,7 @@
 
 <dl class="ledger">
 <dt>Status</dt>
-<dd><span class="status status--design">Design (not built)</span><span class="when">as of <time datetime="2026-11-11">11 November 2026</time></span></dd>
+<dd><span class="status status--design">Design (not built)</span><span class="when">as of <time datetime="2026-11-12">12 November 2026</time></span></dd>
 <dt>Claim</dt>
 <dd><p>No measured result yet.</p>
 <p><strong>What will be measured.</strong> Agreement between each pinned judge and a human-labelled gold set, as Gwet&#x27;s AC2 and Krippendorff&#x27;s alpha. Bias under position, length and format probes. The effective number of independent judges. The gap between a moving model alias and its pinned snapshot. With a gold set of a few hundred items, only large drifts will be claimed.</p></dd>
@@ -42,8 +42,10 @@
 </dl>
 
 <h2 id="how">How it works</h2>
-<figure>
-<ol class="flow">
+<figure class="walk">
+<input class="walk-toggle" type="checkbox" id="walk-judge-health-check">
+<label class="walk-label" for="walk-judge-health-check"><span class="when-off">Play the walkthrough</span><span class="when-on">Stop the walkthrough</span></label>
+<ol class="flow flow--n7">
 <li><strong>Load</strong><p>A gold set of human judgments and a rubric. The rubric is versioned and hash-stamped.</p></li>
 <li><strong>Judge</strong><p>Four to six judges from different model families, each pinned to a snapshot. At least three runs at temperature 0, with the answer order swapped.</p></li>
 <li><strong>Agree</strong><p>Agreement with the gold labels, as Gwet's AC2 and Krippendorff's alpha.</p></li>
@@ -52,7 +54,7 @@
 <li><strong>Compare</strong><p>A moving model alias against its pinned snapshot. A gap is flagged as a phantom regression.</p></li>
 <li><strong>Gate</strong><p>CI fails when agreement drops, or when judge metadata is missing: snapshot, temperature, rubric hash.</p></li>
 </ol>
-<figcaption>Design diagram. Nothing in it is built yet.</figcaption>
+<figcaption>Design diagram. Nothing in it is built yet. The walkthrough steps through the plan; it is not a recording of a run.</figcaption>
 </figure>
 <div class="prose how">
 <p>The drop is tested with a paired test or a sequential e-process, not a fixed floor. Judge outputs are cached, so a reviewer can reproduce every figure without API keys.</p><p>The gold set is still an open decision. <a href="https://huggingface.co/datasets/lmsys/mt_bench_human_judgments">MT-Bench human judgments</a> are openly licensed (CC-BY-4.0) but general-domain. A legal-domain set would need expert time.</p>
@@ -98,7 +100,7 @@
 <footer class="site-foot">
 <div class="wrap">
 <p>AI agents wrote this site&#x27;s code and text under my direction and review.</p>
-<p>Last updated <time datetime="2026-11-11">11 November 2026</time>. Corrections are logged in the <a href="../../changelog/index.html">changelog</a>.</p>
+<p>Last updated <time datetime="2026-11-12">12 November 2026</time>. Corrections are logged in the <a href="../../changelog/index.html">changelog</a>.</p>
 </div>
 </footer>
 </body>
