@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate the static site from content.py. Standard library only.
 
-    python3 build.py
+    python3 build.py                  # regenerate the pages in place
+    python3 build.py --export _site   # also copy the public files to _site/
 
 Every project page uses the same blocks in the same order. A block whose
 content does not exist yet (demo, evidence ledger, repository links) is left
@@ -11,6 +12,8 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import shutil
+import sys
 from pathlib import Path
 
 from content import CHANGELOG, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS
@@ -123,6 +126,8 @@ def render_home() -> str:
             links.insert(0, f'<a href="{esc(p["demo_url"])}">Watch the demo</a>')
         if p.get("run_url"):
             links.insert(1 if p.get("demo_url") else 0, f'<a href="{esc(p["run_url"])}">Run it</a>')
+        if p.get("repo_url"):
+            links.append(f'<a href="{esc(p["repo_url"])}">Source code</a>')
         cards.append(
             f"""<li{built}>
 <div class="project-head">
@@ -130,7 +135,7 @@ def render_home() -> str:
 {status_label(p["status"])}
 </div>
 <p>{esc(claim)}</p>
-<p class="links">{" ".join(links)}</p>
+<p class="links">{", ".join(links)}</p>
 </li>"""
         )
 
@@ -192,12 +197,16 @@ def render_flow(p: dict) -> str:
         nodes.append(f"<li><strong>{esc(title)}</strong><p>{text}</p>{extra}</li>")
     built = " is-built" if p["status"] != "design" else ""
     caption = (
-        "Design diagram. Nothing in it is built yet."
+        "Design diagram. Nothing in it is built yet. The walkthrough steps through the plan; "
+        "it is not a recording of a run."
         if p["status"] == "design"
         else "How a run moves through the tool."
     )
-    return f"""<figure>
-<ol class="flow{built}">
+    toggle = f"walk-{p['slug']}"
+    return f"""<figure class="walk">
+<input class="walk-toggle" type="checkbox" id="{toggle}">
+<label class="walk-label" for="{toggle}"><span class="when-off">Play the walkthrough</span><span class="when-on">Stop the walkthrough</span></label>
+<ol class="flow flow--n{len(nodes)}{built}">
 {chr(10).join(nodes)}
 </ol>
 <figcaption>{caption}</figcaption>
@@ -237,7 +246,9 @@ def render_project(p: dict) -> str:
     risk_title = "Main risk" if is_design else "What went wrong"
     skills_title = "Skills this project is designed to show" if is_design else "Skills shown"
 
-    links = p.get("links") or []
+    links = list(p.get("links") or [])
+    if p.get("repo_url"):
+        links.insert(0, (f"Source repository ({SITE['projects_licence']})", p["repo_url"]))
     if links:
         links_html = '<ul class="refs">\n' + "\n".join(
             f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in links
@@ -331,12 +342,33 @@ def write(rel: str, text: str) -> None:
     print(f"wrote {rel}")
 
 
+PUBLIC = ["index.html", "projects", "changelog", "assets", ".nojekyll"]
+
+
+def export(dest: Path) -> None:
+    """Copy only the files a visitor needs. The generator, the content source,
+    the checks and the git history stay behind."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    for name in PUBLIC:
+        src = ROOT / name
+        if src.is_dir():
+            shutil.copytree(src, dest / name)
+        else:
+            shutil.copy2(src, dest / name)
+    count = sum(1 for f in dest.rglob("*") if f.is_file())
+    print(f"exported {count} public files to {dest}")
+
+
 def main() -> None:
     write("index.html", render_home())
     for p in PROJECTS:
         write(f"projects/{p['slug']}/index.html", render_project(p))
     write("changelog/index.html", render_changelog())
     (ROOT / ".nojekyll").touch()
+    if len(sys.argv) == 3 and sys.argv[1] == "--export":
+        export(Path(sys.argv[2]).resolve())
 
 
 if __name__ == "__main__":

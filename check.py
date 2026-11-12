@@ -17,8 +17,8 @@ from pathlib import Path
 from content import PROJECTS, REFS, SITE, STATUS
 
 ROOT = Path(__file__).resolve().parent
-PAGES = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
-VERIFIED_URLS = {url for _, url in REFS.values()}
+PAGES = sorted(p for p in ROOT.rglob("*.html") if not {".git", "_site"} & set(p.parts))
+VERIFIED_URLS = {url for _, url in REFS.values()} | {p["repo_url"] for p in PROJECTS if p.get("repo_url")}
 failures: list[str] = []
 
 
@@ -129,8 +129,46 @@ for p in PROJECTS:
     if not 3 <= len(p["skills"]) <= 5:
         fail(f"{p['slug']}: skills list must have three to five terms")
 
-# ---- 3. colour contrast (WCAG 2.x) -------------------------------------
+# ---- 3. house style: plain punctuation, no tool boilerplate -------------
+# Long dashes, curly quotes, ellipsis characters, arrows and emoji are not
+# used anywhere in the repository. Accented letters in real words are fine.
+BANNED_CHARS = {
+    "\u2014": "em dash", "\u2013": "en dash", "\u2012": "figure dash", "\u2015": "horizontal bar",
+    "\u201c": "curly quote", "\u201d": "curly quote", "\u2018": "curly quote", "\u2019": "curly quote",
+    "\u2026": "ellipsis character", "\u2192": "arrow", "\u2190": "arrow", "\u21d2": "arrow",
+    "\u2022": "bullet character", "\u00a0": "non-breaking space",
+}
+TEXT_SUFFIXES = {".py", ".html", ".css", ".md", ".yml", ".yaml", ".txt", ".json", ".toml"}
+SKIP_DIRS = {".git", "_site", "__pycache__", "fonts"}
+
+for path in sorted(ROOT.rglob("*")):
+    if not path.is_file() or path.suffix not in TEXT_SUFFIXES or SKIP_DIRS & set(path.parts):
+        continue
+    rel = path.relative_to(ROOT).as_posix()
+    for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        for ch, name in BANNED_CHARS.items():
+            if ch in line:
+                fail(f"{rel}:{lineno}: {name} (use plain ASCII punctuation)")
+        if any(0x1F000 <= ord(c) <= 0x1FAFF or 0x2600 <= ord(c) <= 0x27BF for c in line):
+            fail(f"{rel}:{lineno}: emoji or pictograph")
+
+# Phrases that only a tool would add. They must not reach the public pages.
+TOOL_PHRASES = ("Generated with", "Co-Authored-By", "Claude Code", "claude.ai", "noreply@anthropic.com")
+public = list(PAGES) + [ROOT / "assets" / "site.css"]
+for path in public:
+    raw = path.read_text(encoding="utf-8")
+    for phrase in TOOL_PHRASES:
+        if phrase in raw:
+            fail(f"{path.relative_to(ROOT).as_posix()}: tool boilerplate in public output: {phrase!r}")
+
+# ---- 4. walkthrough animation exists for every diagram length -----------
 css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+for p in PROJECTS:
+    n = len(p["flow"])
+    if f"@keyframes walk-{n} " not in css:
+        fail(f"{p['slug']}: no walkthrough keyframes for a {n}-step diagram")
+
+# ---- 5. colour contrast (WCAG 2.x) -------------------------------------
 
 
 def palette(block: str) -> dict[str, str]:
