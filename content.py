@@ -13,10 +13,14 @@ Rules this file follows (from the owner's build brief):
 # Site settings. Empty strings are left off the pages; nothing is invented.
 # --------------------------------------------------------------------------
 SITE = {
-    "display_name": "",                      # owner to supply; the GitHub handle is used until then
+    "display_name": "Shamik Santra",
     "github_username": "techshamiks555",
-    "base_url": "",                          # e.g. https://techshamiks555.github.io — set once the Pages URL is final
+    "base_url": "",                          # set once the Pages URL is final (target: https://techshamiks.github.io)
     "headline": "Evals-first Forward Deployed Engineer",
+    # From the CV header.
+    "eyebrow": "AI System Builder · GenAI · LLM · RAG",
+    "cv_headline": "AI System Builder | GenAI | LLM | RAG | Python | Java | NextJS | Microservices",
+    "location": "Mumbai, India · Remote (Worldwide)",
     "positioning": (
         "Deploys agents inside enterprise systems, proves they work with a calibrated judge "
         "and a CI regression gate, and turns failures into training data and environments."
@@ -25,10 +29,10 @@ SITE = {
     "availability": "Based in India, working remotely. Looking for senior remote roles.",
     # Draft wording. The owner approves it by publishing, or edits it here first.
     "ai_note": "AI agents wrote this site's code and text under my direction and review.",
-    "updated": "2026-11-11",
-    "email": "",
-    "linkedin_url": "",
-    "resume_path": "",
+    "updated": "2026-11-30",
+    "email": "",                             # left off the site on purpose
+    "linkedin_url": "https://www.linkedin.com/in/techshamiks/",
+    "resume_path": "assets/resume.pdf",       # CV with phone and email removed
 }
 
 # The three labels the brief allows, and what each one means.
@@ -99,6 +103,8 @@ REFS = {
     "agentdebugx": ("agentdebugx", "https://pypi.org/project/agentdebugx/"),
     # --- site
     "github-profile": ("GitHub profile", "https://github.com/techshamiks555"),
+    # Supplied by the owner on 2026-11-30. Not opened by the build: LinkedIn requires sign-in.
+    "linkedin": ("LinkedIn profile", "https://www.linkedin.com/in/techshamiks/"),
 }
 
 
@@ -440,9 +446,217 @@ PROJECTS = [
 ]
 
 # --------------------------------------------------------------------------
+# Résumé content, taken from the owner's CV (November 2026).
+# --------------------------------------------------------------------------
+CV = {'summary': ['Senior IT professional with 12+ years of experience and expertise in GenAI, RAG, cloud-native '
+             'microservices and real-time data platforms. I have built Java and Spring Boot services for '
+             'Fortune 100 and Fortune 500 companies, including a platform analysing 5TB+ of time-series data '
+             'daily.',
+             'I pivoted to GenAI in 2025 and now build LLM, RAG, LLM evaluation and RLHF systems, after '
+             'completing the Caltech Post Graduate Program in AI and Machine Learning.'],
+ 'stats': [('12+', 'years building production software'),
+           ('5TB+', 'of time-series data analysed daily on a platform I helped build'),
+           ('5,000+', 'daily transactions through back-end services I built for Citi'),
+           ('6', 'GenAI workstreams built since June 2025')],
+ 'clients': 'Citi · Intuit · Morgan Stanley',
+ 'skill_groups': [('GenAI & LLM Engineering',
+                   ['Large Language Models (LLMs)',
+                    'LLM Fine-Tuning',
+                    'PEFT',
+                    'LoRA',
+                    'QLoRA',
+                    'DPO',
+                    'GRPO',
+                    'RLHF',
+                    'LLM Evaluation',
+                    'LLM-as-a-Judge',
+                    'Prompt Engineering',
+                    'Context Engineering',
+                    'Agentic AI',
+                    'ReAct']),
+                  ('RAG & Knowledge Engineering',
+                   ['Retrieval-Augmented Generation (RAG)',
+                    'GraphRAG',
+                    'HyperGraphRAG',
+                    'Semantic Search',
+                    'Ontology Engineering',
+                    'Knowledge Graphs',
+                    'SHACL',
+                    'OWL',
+                    'RDFS',
+                    'SPARQL',
+                    'Protégé']),
+                  ('AI Platform & MLOps',
+                   ['LLM Release Pipelines',
+                    'Model Evaluation & Release Gates',
+                    'Reproducible ML',
+                    'Model Promotion & Rollback',
+                    'AI Observability',
+                    'Model Auditability',
+                    'AWS Bedrock',
+                    'AWS SageMaker',
+                    'MCP',
+                    'Sandboxing']),
+                  ('Cloud-Native & Distributed Systems',
+                   ['Python',
+                    'Java',
+                    'Spring Boot',
+                    'Microservices',
+                    'Distributed Systems',
+                    'REST APIs',
+                    'Apache Kafka',
+                    'Apache Druid',
+                    'StarRocks',
+                    'AWS',
+                    'Kubernetes',
+                    'Docker',
+                    'Terraform',
+                    'Argo CD'])],
+ 'experience': [{'company': 'Independent Research',
+                 'role': 'Independent Research Engineer',
+                 'dates': 'June 2025 – Present',
+                 'points': ['Built 6 GenAI workstreams spanning ontology engineering and semantic search, '
+                            'LLM fine-tuning and evaluation, harness engineering, enterprise integration, '
+                            'conversational AI and MLOps.',
+                            'Ontology engineering (SHACL, OWL, RDFS, SPARQL) and semantic search (RAG, '
+                            'GraphRAG, HyperGraphRAG).',
+                            'LLM fine-tuning with PEFT (LoRA, QLoRA), RLHF, DPO, GRPO and Concept Ablation '
+                            'Fine-Tuning; LLM evaluation with LLM-as-a-Judge.',
+                            'Harness engineering: prompt engineering, context engineering, agentic ReAct '
+                            'loops, MCP and sandboxing.',
+                            'Legacy enterprise integration sandbox aligned with ISO/IEC 42001 (AI Management '
+                            'System); conversational AI with STT and TTS.',
+                            'MLOps Release Gate: a model release pipeline demonstrating reproducibility, '
+                            'gated promotion, rollback, observability and audit.'],
+                 'tags': ['LLMs', 'RAG', 'GraphRAG', 'LoRA', 'RLHF', 'DPO', 'GRPO', 'MCP', 'MLOps'],
+                 'place': 'Mumbai'},
+                {'company': 'Virtusa',
+                 'role': 'Senior Lead Software Engineer',
+                 'dates': 'August 2025 – June 2026',
+                 'client': 'Citi',
+                 'points': ['Collaborated with the Product Owner to build 2 core onboarding capabilities, '
+                            'account creation and new-client onboarding, as a new Spring Boot microservices '
+                            'suite.',
+                            'Developed Java back-end services processing 5,000+ daily transactions with '
+                            'message queues and lower API response times.',
+                            'Resolved critical production incidents within a 24-hour SLA, minimising '
+                            'onboarding downtime.',
+                            'Delivered Product Owner-approved features end to end across service, data and '
+                            'messaging layers.'],
+                 'tags': ['Java', 'Spring Boot', 'Microservices', 'Message Queues']},
+                {'company': 'Virtusa',
+                 'role': 'Senior Lead Software Engineer',
+                 'dates': 'July 2023 – July 2025',
+                 'client': 'Intuit',
+                 'points': ['Led adoption of IPS Timeseries on Apache Druid and StarRocks, enabling '
+                            'real-time streaming analytics on 5TB+ of data daily.',
+                            'Executed a 2-platform PoC (Druid vs StarRocks) with JMeter performance tests '
+                            'and a feature comparison to guide user migration.',
+                            'Integrated Microsoft Excel data sync with invoice and report generation, '
+                            'delivering 3 QBO Advanced capabilities on Java and Spring Boot.',
+                            'Delivered back-end features for 3 Intuit products on AWS and Kubernetes via '
+                            'Argo CD, including QuickBooks Desktop Payments.',
+                            'Prioritized user-reported defects with the Product Owner, upgraded critical '
+                            'libraries and raised test coverage, reducing security vulnerabilities.'],
+                 'tags': ['Apache Druid',
+                          'StarRocks',
+                          'JMeter',
+                          'Java',
+                          'Spring Boot',
+                          'AWS',
+                          'Kubernetes',
+                          'Argo CD']},
+                {'company': 'Virtusa',
+                 'role': 'Lead Consultant',
+                 'dates': 'November 2021 – July 2023',
+                 'client': 'Intuit',
+                 'points': ['Spearheaded the Java 11 upgrade and 3 framework upgrades (OMS 3.0, IDPS, JSK) '
+                            'for FDP Tools microservices, improving performance and security.',
+                            'Delivered full-stack features across 2 tiers — Spring Boot and Hibernate back '
+                            'end, ReactJS front end — tested with Jest and Selenium.',
+                            'Won the V-Energizer Award (April 2022) on the recommendation of the Intuit '
+                            'client manager.',
+                            'Served as Scrum Master: facilitated sprint ceremonies, tracked team metrics, '
+                            'ran peer code reviews and reported KPIs to management.',
+                            'Provided round-the-clock support using PagerDuty and ran RCA/CAPA analysis for '
+                            'incidents as required.'],
+                 'tags': ['Java 11', 'Spring Boot', 'Hibernate', 'ReactJS', 'Jest', 'Selenium', 'PagerDuty']},
+                {'company': 'Virtusa',
+                 'role': 'Senior Consultant',
+                 'dates': 'July 2020 – November 2021',
+                 'client': 'Intuit',
+                 'points': ['Developed APIs for FDP Metadata, serving financial institution data to Intuit '
+                            'products, over a 16-month engagement.',
+                            'Raised unit test coverage for FDP Metadata services built on Java/J2EE, Spring '
+                            'and Hibernate.',
+                            'Closed 2 quality gaps: failing integration tests and open security '
+                            'vulnerabilities.'],
+                 'tags': ['Java/J2EE', 'Spring', 'Hibernate', 'REST APIs']},
+                {'company': 'Accolite',
+                 'role': 'Senior Consultant',
+                 'dates': 'December 2018 – October 2019',
+                 'client': 'Morgan Stanley',
+                 'points': ['Built features for a secure, workflow-based research Authoring System for '
+                            'Morgan Stanley analysts, using Java 8, Spring Boot and REST/SOAP APIs.',
+                            'Applied BDD with Cucumber and TDD with 3 test frameworks: JUnit, Mockito and '
+                            'PowerMock.',
+                            'Automated Jenkins deployments and documented functional requirements for 2 '
+                            'workstreams: module migration and enhancement.'],
+                 'tags': ['Java 8', 'Spring Boot', 'REST/SOAP', 'Cucumber', 'JUnit', 'Mockito', 'Jenkins']},
+                {'company': 'Adani Enterprise Ltd',
+                 'role': 'Trainee',
+                 'dates': 'May 2016 – August 2016',
+                 'points': ['Mapped IT laws for global operations to ISO 27001:2013 control objectives and '
+                            'presented industry research to the CISO.',
+                            'Surveyed security standards and controls for ERP applications against ISO 27001 '
+                            'and defined SIEM (ArcSight) monitoring use cases.',
+                            'Authored the RFP for ISO 27001 vendor evaluation and coordinated a data '
+                            'classification tool PoC with the vendor.'],
+                 'tags': ['ISO 27001', 'SIEM', 'ArcSight', 'Information Security']},
+                {'company': 'University of Canterbury, NZ',
+                 'role': 'Teaching Assistant',
+                 'dates': 'November 2011 – November 2012',
+                 'points': ['Ran the 300-level undergraduate lab exercises and guided and assessed '
+                            'undergraduate students.',
+                            'Built a security lab environment after evaluating OS platforms and technologies '
+                            'for a 300-level network security course.'],
+                 'tags': ['Network Security', 'Teaching']},
+                {'company': 'Early Career',
+                 'role': 'Senior Consultant · Trainee · Software Developer',
+                 'dates': 'December 2006 – February 2011',
+                 'points': ['Senior Consultant, QuickISO.com (Apr 2010 – Feb 2011): built 2 ERP modules, CRM '
+                            'and HCM, for MSME clients in Java/J2EE and PHP, and supported pre-sales bids.',
+                            'Trainee, Institute of Information Security (Dec 2009 – Feb 2010): completed a '
+                            '3-month Information Security Consultant program, then ran web penetration tests '
+                            'for 2 clients.',
+                            'Software Developer, Quinnox Consultancy Services (Dec 2006 – Aug 2009): '
+                            'delivered an HRMS migration from Oracle to Java/J2EE, Spring, Hibernate and '
+                            'MySQL, and finance modules in C#/ASP.NET 2.0; led requirements and MySQL '
+                            'database design for the HRMS migration.'],
+                 'tags': ['Java/J2EE',
+                          'PHP',
+                          'Spring',
+                          'Hibernate',
+                          'MySQL',
+                          'C#/ASP.NET',
+                          'Penetration Testing'],
+                 'place': 'Mumbai'}],
+ 'education': [{'degree': 'Post Graduate Program in AI and Machine Learning',
+                'school': 'Caltech (California Institute of Technology)',
+                'year': '2025'},
+               {'degree': 'MSc (Computer Science)', 'school': 'University of Canterbury', 'year': '2017'},
+               {'degree': 'BE (Electronics)', 'school': 'Shivaji University', 'year': '2006'}]}
+
+# --------------------------------------------------------------------------
 # Changelog, newest first. Corrections are logged here the day they are made.
 # --------------------------------------------------------------------------
 CHANGELOG = [
+    ("2026-11-30", [
+        "New design for every page: warm editorial layout, self-hosted Inter type, light and dark themes.",
+        "Added About, Experience, Skills and Education sections from the owner's CV, and a résumé download.",
+        "The five project descriptions and their status labels are unchanged: all five are still Design (not built).",
+        "Email and phone number are left off the site on purpose. LinkedIn and GitHub are listed for contact.",
+    ]),
     ("2026-11-11", [
         "First version of the site: five project summaries, each labelled Design (not built).",
         "No measured results, demos or repositories are shown, because none exist yet.",

@@ -13,7 +13,7 @@ import datetime as dt
 import html
 from pathlib import Path
 
-from content import CHANGELOG, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS
+from content import CHANGELOG, CV, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS
 
 ROOT = Path(__file__).resolve().parent
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
@@ -41,14 +41,54 @@ def ref_link(key: str) -> str:
     return f'<a href="{esc(url)}">{esc(title)}</a>'
 
 
-def page(*, title: str, description: str, body: str, depth: int, path: str) -> str:
+ICONS = {
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "out": '<path d="M7 17 17 7M8 7h9v9"/>',
+    "download": '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+}
+
+
+def icon(name: str) -> str:
+    return (
+        '<svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+        f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+    )
+
+
+def initials(name: str) -> str:
+    words = [w for w in name.replace(",", " ").split() if w[:1].isalpha() and w.lower() not in {"of", "the", "ltd"}]
+    return "".join(w[0].upper() for w in words[:2]) or "•"
+
+
+def elsewhere_links(up: str) -> list[tuple[str, str]]:
+    links = []
+    if SITE["linkedin_url"]:
+        links.append(("LinkedIn", SITE["linkedin_url"]))
+    links.append(("GitHub", REFS["github-profile"][1]))
+    if SITE["resume_path"]:
+        links.append(("Résumé (PDF)", up + SITE["resume_path"]))
+    return links
+
+
+def page(*, title: str, description: str, body: str, depth: int, path: str, home: bool = False) -> str:
     up = "../" * depth
-    home = f"{up}index.html"
+    index = f"{up}index.html"
     canonical = ""
     if SITE["base_url"]:
         url = SITE["base_url"].rstrip("/") + "/" + path
         canonical = f'\n<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">'
-    github = REFS["github-profile"][1]
+    nav = "\n".join(
+        f'<li><a href="{index}#{anchor}">{label}</a></li>'
+        for label, anchor in (("About", "about"), ("Experience", "experience"), ("Skills", "skills"), ("Projects", "projects"))
+    )
+    social = "\n".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in elsewhere_links(up))
+    site_links = "\n".join(
+        f'<li><a href="{index}#{anchor}">{label}</a></li>'
+        for label, anchor in (("About", "about"), ("Experience", "experience"), ("Skills", "skills"),
+                              ("Projects", "projects"), ("Contact", "contact"))
+    )
+    main_class = "home" if home else "article container"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,30 +96,55 @@ def page(*, title: str, description: str, body: str, depth: int, path: str) -> s
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta name="author" content="{esc(brand())}">
+<meta name="theme-color" content="#faf6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c18" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">{canonical}
+<link rel="icon" type="image/svg+xml" href="{up}assets/favicon.svg">
+<link rel="preload" href="{up}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
-<div class="wrap">
-<a class="brand" href="{home}">{esc(brand())}</a>
+<div class="container nav-bar">
+<a class="brand" href="{index}"><span class="brand-mark" aria-hidden="true">SS</span><span class="brand-name">{esc(brand())}</span></a>
 <nav class="site-nav" aria-label="Site">
 <ul>
-<li><a href="{home}#projects">Projects</a></li>
+{nav}
 <li><a href="{up}changelog/index.html">Changelog</a></li>
-<li><a href="{esc(github)}">GitHub</a></li>
 </ul>
 </nav>
+<a class="btn btn-accent nav-cta" href="{index}#contact">Get in touch</a>
 </div>
 </header>
-<main id="main" class="wrap">
+<main id="main" class="{main_class}">
 {body}
 </main>
 <footer class="site-foot">
-<div class="wrap">
+<div class="container foot-grid">
+<div class="foot-brand">
+<p class="foot-name">{esc(brand())}</p>
+<p>{esc(SITE["cv_headline"])}</p>
+<p>{esc(SITE["location"])}</p>
+</div>
+<div>
+<p class="foot-head">Elsewhere</p>
+<ul>
+{social}
+</ul>
+</div>
+<div>
+<p class="foot-head">Site</p>
+<ul>
+{site_links}
+<li><a href="{up}changelog/index.html">Changelog</a></li>
+</ul>
+</div>
+</div>
+<div class="container foot-base">
 <p>{esc(SITE["ai_note"])}</p>
 <p>Last updated <time datetime="{SITE["updated"]}">{long_date(SITE["updated"])}</time>. Corrections are logged in the <a href="{up}changelog/index.html">changelog</a>.</p>
 </div>
@@ -90,6 +155,10 @@ def page(*, title: str, description: str, body: str, depth: int, path: str) -> s
 
 
 # ---------------------------------------------------------------- home page
+
+def chips(items: list[str], cls: str = "chips") -> str:
+    return f'<ul class="{cls}">' + "".join(f"<li>{esc(t)}</li>" for t in items) + "</ul>"
+
 
 def render_home() -> str:
     statuses = {p["status"] for p in PROJECTS}
@@ -115,39 +184,157 @@ def render_home() -> str:
     )
 
     cards = []
-    for p in PROJECTS:
-        built = "" if p["status"] == "design" else ' class="is-built"'
+    for n, p in enumerate(PROJECTS, 1):
+        built = " is-built" if p["status"] != "design" else ""
         claim = p.get("claim") or f"No measured result yet. {p['card']}"
-        links = [f'<a href="projects/{p["slug"]}/index.html">Read the design</a>']
+        links = [f'<a class="text-link" href="projects/{p["slug"]}/index.html">Read the design {icon("arrow")}</a>']
         if p.get("demo_url"):
-            links.insert(0, f'<a href="{esc(p["demo_url"])}">Watch the demo</a>')
+            links.insert(0, f'<a class="text-link" href="{esc(p["demo_url"])}">Watch the demo</a>')
         if p.get("run_url"):
-            links.insert(1 if p.get("demo_url") else 0, f'<a href="{esc(p["run_url"])}">Run it</a>')
+            links.insert(1 if p.get("demo_url") else 0, f'<a class="text-link" href="{esc(p["run_url"])}">Run it</a>')
+        steps = "".join(f"<li>{esc(node[0])}</li>" for node in p["flow"])
+        caption = "Planned flow. Not built yet." if p["status"] == "design" else "How a run moves through the tool."
         cards.append(
-            f"""<li{built}>
-<div class="project-head">
-<h3><a href="projects/{p["slug"]}/index.html">{esc(p["name"])}</a></h3>
+            f"""<li class="project{built}">
+<div class="project-copy">
+<p class="project-num">{n:02d}</p>
+<h3 class="project-title"><a href="projects/{p["slug"]}/index.html">{esc(p["name"])}</a></h3>
 {status_label(p["status"])}
-</div>
-<p>{esc(claim)}</p>
+<p class="project-claim">{esc(claim)}</p>
+{chips(p["skills"])}
 <p class="links">{" ".join(links)}</p>
+</div>
+<div class="project-visual{built}" aria-hidden="true">
+<p class="window-bar"><span></span><span></span><span></span><em>{esc(p["slug"])}</em></p>
+<ol class="mini-flow">{steps}</ol>
+<p class="window-caption">{caption}</p>
+</div>
 </li>"""
         )
 
-    contact = [f'<a href="{esc(REFS["github-profile"][1])}">GitHub</a>']
-    if SITE["email"]:
-        contact.insert(0, f'<a href="mailto:{esc(SITE["email"])}">{esc(SITE["email"])}</a>')
-    if SITE["linkedin_url"]:
-        contact.append(f'<a href="{esc(SITE["linkedin_url"])}">LinkedIn</a>')
-    if SITE["resume_path"]:
-        contact.append(f'<a href="{esc(SITE["resume_path"])}">Résumé (PDF)</a>')
+    stack = []
+    for _, items in CV["skill_groups"]:
+        stack.extend(items)
+    strip = "".join(f"<li>{esc(t)}</li>" for t in stack)
 
-    body = f"""<div class="page-top">
-<h1>{esc(SITE["headline"])}</h1>
-<p class="lede">{esc(SITE["positioning"])}</p>
-<p class="meta">{esc(SITE["availability"])}</p>
+    stats = "\n".join(
+        f'<li><strong>{esc(big)}</strong><span>{esc(small)}</span></li>' for big, small in CV["stats"]
+    )
+
+    roles = []
+    for r in CV["experience"]:
+        org = r["company"] + (f" · Client: {r['client']}" if r.get("client") else "")
+        when = r["dates"] + (f" · {r['place']}" if r.get("place") else "")
+        points = "".join(f"<li>{esc(x)}</li>" for x in r["points"])
+        roles.append(
+            f"""<li class="role">
+<span class="role-mark" aria-hidden="true">{esc(initials(r.get("client") or r["company"]))}</span>
+<article class="role-card">
+<p class="role-when">{esc(when)}</p>
+<h3 class="role-title">{esc(r["role"])}</h3>
+<p class="role-org">{esc(org)}</p>
+<ul class="role-points">{points}</ul>
+{chips(r["tags"], "chips chips--quiet")}
+</article>
+</li>"""
+        )
+
+    education = "\n".join(
+        f'<li class="edu-card"><span class="edu-year">{esc(e["year"])}</span>'
+        f'<h4>{esc(e["degree"])}</h4><p>{esc(e["school"])}</p></li>'
+        for e in CV["education"]
+    )
+
+    groups = "\n".join(
+        f'<li class="skill-card"><h3>{esc(name)}</h3>{chips(items)}</li>' for name, items in CV["skill_groups"]
+    )
+
+    about = "\n".join(f"<p>{esc(par)}</p>" for par in CV["summary"])
+
+    contact = "\n".join(
+        f'<li><a class="contact-link" href="{esc(u)}"><span>{esc(t)}</span>{icon("out")}</a></li>'
+        for t, u in elsewhere_links("")
+    )
+
+    current = CV["experience"][0]
+    edu0 = CV["education"][0]
+
+    body = f"""<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-inner">
+<div class="hero-copy">
+<p class="eyebrow">{esc(SITE["eyebrow"])}</p>
+<h1 id="hero-title" class="hero-title">Hey, I'm <mark>Shamik</mark>.</h1>
+<p class="hero-lede">I build LLM, RAG, LLM-evaluation and RLHF systems, on top of 12+ years of Java and cloud-native microservices for Fortune 100 and Fortune 500 clients.</p>
+<div class="cta-row">
+<a class="btn btn-dark" href="#projects">View projects {icon("arrow")}</a>
+<a class="btn btn-ghost" href="{esc(SITE["resume_path"])}">Download résumé {icon("download")}</a>
 </div>
+<p class="hero-meta">{icon("pin")} {esc(SITE["location"])}</p>
+</div>
+<aside class="hero-card" aria-label="Profile summary">
+<div class="hero-card-top">
+<p class="pill"><span class="dot" aria-hidden="true"></span>{esc(SITE["availability"].split(". ")[-1].rstrip("."))}</p>
+<p class="monogram" aria-hidden="true">SS</p>
+</div>
+<dl class="hero-card-rows">
+<div><dt>Currently</dt><dd>{esc(current["role"])}</dd></div>
+<div><dt>Clients</dt><dd>{esc(CV["clients"])}</dd></div>
+<div><dt>Education</dt><dd>{esc(edu0["school"].split(" (")[0])}, {esc(edu0["degree"].replace("Post Graduate Program", "PG Program"))}</dd></div>
+<div><dt>Focus</dt><dd>{esc(SITE["headline"])}</dd></div>
+</dl>
+</aside>
+</div>
+<div class="strip" aria-hidden="true">
+<div class="strip-track"><ul>{strip}</ul><ul>{strip}</ul></div>
+</div>
+</section>
 
+<section id="about" class="section" aria-labelledby="about-title">
+<div class="container split">
+<div>
+<p class="eyebrow">About</p>
+<h2 id="about-title" class="section-title">From enterprise back ends to <mark>GenAI systems</mark>.</h2>
+</div>
+<div class="prose-lg">
+{about}
+</div>
+</div>
+<div class="container">
+<ul class="stats">
+{stats}
+</ul>
+</div>
+</section>
+
+<section id="experience" class="section section-alt" aria-labelledby="experience-title">
+<div class="container">
+<p class="eyebrow">Experience</p>
+<h2 id="experience-title" class="section-title">12+ years of shipping systems at <mark>enterprise scale</mark>.</h2>
+<ol class="timeline">
+{chr(10).join(roles)}
+</ol>
+<h3 id="education" class="sub-title">Education</h3>
+<ul class="edu-grid">
+{education}
+</ul>
+</div>
+</section>
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+<div class="container">
+<p class="eyebrow">Skills</p>
+<h2 id="skills-title" class="section-title">GenAI on top of solid <mark>distributed systems</mark>.</h2>
+<ul class="skill-grid">
+{groups}
+</ul>
+</div>
+</section>
+
+<section id="projects" class="section section-dark" aria-labelledby="projects-title">
+<div class="container">
+<p class="eyebrow">Projects · {esc(SITE["headline"])}</p>
+<h2 id="projects-title" class="section-title">Five designs, <mark>one loop</mark>.</h2>
+<p class="section-lede">{esc(SITE["positioning"])}</p>
 <div class="standing">
 {standing}
 <dl class="key">
@@ -155,28 +342,37 @@ def render_home() -> str:
 </dl>
 <p class="note">A dashed outline marks something planned. It turns solid when the thing exists.</p>
 </div>
-
-<h2 id="loop">The loop</h2>
+<h3 id="loop" class="sub-title">The loop</h3>
 <p class="prose">{esc(SITE["tagline"])} The five projects share one synthetic enterprise sandbox and read as a single loop.</p>
 <ol class="loop">
 {loop_items}
 </ol>
 <p class="loop-note">Training signal from step 5 feeds the next deployment in step 1.</p>
-
-<h2 id="projects">Projects, in build order</h2>
+<h3 class="sub-title">Projects, in build order</h3>
 <ol class="projects">
 {chr(10).join(cards)}
 </ol>
+</div>
+</section>
 
-<h2 id="contact">Contact</h2>
-<p>{", ".join(contact)}</p>
+<section id="contact" class="section" aria-labelledby="contact-title">
+<div class="container contact">
+<p class="eyebrow">Contact</p>
+<h2 id="contact-title" class="section-title">Let's <mark>talk</mark>.</h2>
+<p class="section-lede">{esc(SITE["availability"])} LinkedIn is the best way to reach me.</p>
+<ul class="contact-list">
+{contact}
+</ul>
+</div>
+</section>
 """
     return page(
-        title=f"{SITE['headline']} | {brand()}",
-        description=SITE["positioning"],
+        title=f"{brand()} | {SITE['eyebrow']}",
+        description=f"{brand()}: {SITE['cv_headline']}. {SITE['positioning']}",
         body=body,
         depth=0,
         path="",
+        home=True,
     )
 
 
