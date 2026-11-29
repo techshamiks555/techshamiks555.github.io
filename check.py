@@ -91,6 +91,9 @@ for path, pg in parsed.items():
 
     for href in pg.links:
         if href.startswith(("http://", "https://")):
+            # The site's own address (canonical and og:url tags) is not an outside source.
+            if SITE["base_url"] and href.startswith(SITE["base_url"].rstrip("/") + "/"):
+                continue
             if href not in VERIFIED_URLS:
                 fail(f"{rel}: external link not in the verified list: {href}")
         elif href.startswith("mailto:"):

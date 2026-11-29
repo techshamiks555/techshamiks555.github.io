@@ -30,7 +30,7 @@ The five projects, in build order: Context P&L, Judge Health Check, Preference D
 
 The address depends on the owner and the repository name. A repository named exactly `<owner>.github.io` is served at `https://<owner>.github.io/`. Any other name is served at `https://<owner>.github.io/<repository-name>/`. All links in the site are relative, so both work.
 
-This repository is named `techshamiks.github.io`, so it is served at `https://techshamiks.github.io/` once the `techshamiks` account owns it (Settings → General → Danger Zone → Transfer ownership). While `techshamiks555` owns it, it is served at `https://techshamiks555.github.io/techshamiks.github.io/`.
+This repository is named `techshamiks555.github.io`, so it is served at `https://techshamiks555.github.io/`. `base_url` in `content.py` is set to that address. If the site ever moves to another account, rename the repository to `<owner>.github.io`, transfer it, and update `base_url`.
 
 ## Change something
 
@@ -45,7 +45,6 @@ Both scripts use the Python standard library only. Commit `content.py` together 
 
 Still open at the top of `content.py`:
 
-- `base_url`, once the Pages address is final. The target is `https://techshamiks.github.io/`, which needs this repository to be owned by the `techshamiks` account (see below).
 - `email` is left empty on purpose, so no address appears on the site.
 - `ai_note`, if the authorship wording should read differently.
 

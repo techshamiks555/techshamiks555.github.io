@@ -15,7 +15,7 @@ Rules this file follows (from the owner's build brief):
 SITE = {
     "display_name": "Shamik Santra",
     "github_username": "techshamiks555",
-    "base_url": "",                          # set once the Pages URL is final (target: https://techshamiks.github.io)
+    "base_url": "https://techshamiks555.github.io",
     "headline": "Evals-first Forward Deployed Engineer",
     # From the CV header.
     "eyebrow": "AI System Builder · GenAI · LLM · RAG",
@@ -656,6 +656,7 @@ CHANGELOG = [
         "Added About, Experience, Skills and Education sections from the owner's CV, and a résumé download.",
         "The five project descriptions and their status labels are unchanged: all five are still Design (not built).",
         "Email and phone number are left off the site on purpose. LinkedIn and GitHub are listed for contact.",
+        "The site moved to https://techshamiks555.github.io/ (repository renamed to techshamiks555.github.io).",
     ]),
     ("2026-11-11", [
         "First version of the site: five project summaries, each labelled Design (not built).",
