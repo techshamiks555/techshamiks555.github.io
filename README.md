@@ -2,7 +2,7 @@
 
 Status: **Design (not built)** for all five projects, as of 30 November 2026.
 
-This repository holds a static site: a home page built from the owner's CV (about, experience, skills, education, contact), five project summaries and a changelog. The look follows a warm editorial portfolio style: off-white canvas, heavy Inter headings, a cyan accent and a mustard highlighter, with light and dark themes that follow the system setting. It shows each project at its true status. Today that means five designs, no measured results, no demos and no project repositories.
+This repository holds a static site: a home page built from the owner's CV (about, experience, skills, education, contact), and five project summaries. The look follows a warm editorial portfolio style: off-white canvas, heavy Inter headings, a cyan accent and a mustard highlighter, with light and dark themes that follow the system setting. It shows each project at its true status. Today that means five designs, no measured results, no demos and no project repositories.
 
 AI agents wrote this site's code and text under the owner's direction and review.
 
@@ -12,7 +12,6 @@ AI agents wrote this site's code and text under the owner's direction and review
 | --- | --- |
 | `index.html` | Home: hero, about, experience and education, skills, the five-step loop, five project summaries, contact |
 | `projects/<name>/index.html` | One page per project, all on the same template |
-| `changelog/index.html` | Dated releases and corrections |
 | `assets/site.css` | The only stylesheet. No JavaScript, no trackers, no forms |
 | `assets/fonts/` | Inter (variable, latin), self-hosted, with its SIL Open Font License |
 | `assets/resume.pdf` | The CV, with phone number and email removed |
@@ -56,7 +55,7 @@ To update the CV content, edit `CV` in `content.py`. To update the résumé down
 - No number is shown as a result unless a ledger row backs it: raw result file, run date, model snapshot and interval.
 - An external link goes into `content.py` only after the page was opened. Each entry was opened on the date recorded in `OPENED`.
 - A block that does not exist yet (demo, evidence ledger, repository link) is left out, not mocked.
-- An error found after publishing is fixed the same day and logged in the changelog.
+- An error found after publishing is fixed the same day, and the commit message says what changed.
 
 ## What `check.py` verifies
 

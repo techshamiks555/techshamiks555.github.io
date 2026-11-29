@@ -646,21 +646,3 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
                 'year': '2025'},
                {'degree': 'MSc (Computer Science)', 'school': 'University of Canterbury', 'year': '2017'},
                {'degree': 'BE (Electronics)', 'school': 'Shivaji University', 'year': '2006'}]}
-
-# --------------------------------------------------------------------------
-# Changelog, newest first. Corrections are logged here the day they are made.
-# --------------------------------------------------------------------------
-CHANGELOG = [
-    ("2026-11-30", [
-        "New design for every page: warm editorial layout, self-hosted Inter type, light and dark themes.",
-        "Added About, Experience, Skills and Education sections from the owner's CV, and a résumé download.",
-        "The five project descriptions and their status labels are unchanged: all five are still Design (not built).",
-        "Email and phone number are left off the site on purpose. LinkedIn and GitHub are listed for contact.",
-        "The site moved to https://techshamiks555.github.io/ (repository renamed to techshamiks555.github.io).",
-    ]),
-    ("2026-11-11", [
-        "First version of the site: five project summaries, each labelled Design (not built).",
-        "No measured results, demos or repositories are shown, because none exist yet.",
-        "Every external link was opened on this date before it was listed.",
-    ]),
-]

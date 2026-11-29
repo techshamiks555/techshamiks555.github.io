@@ -13,7 +13,7 @@ import datetime as dt
 import html
 from pathlib import Path
 
-from content import CHANGELOG, CV, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS
+from content import CV, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS
 
 ROOT = Path(__file__).resolve().parent
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
@@ -114,7 +114,6 @@ def page(*, title: str, description: str, body: str, depth: int, path: str, home
 <nav class="site-nav" aria-label="Site">
 <ul>
 {nav}
-<li><a href="{up}changelog/index.html">Changelog</a></li>
 </ul>
 </nav>
 <a class="btn btn-accent nav-cta" href="{index}#contact">Get in touch</a>
@@ -140,13 +139,12 @@ def page(*, title: str, description: str, body: str, depth: int, path: str, home
 <p class="foot-head">Site</p>
 <ul>
 {site_links}
-<li><a href="{up}changelog/index.html">Changelog</a></li>
 </ul>
 </div>
 </div>
 <div class="container foot-base">
 <p>{esc(SITE["ai_note"])}</p>
-<p>Last updated <time datetime="{SITE["updated"]}">{long_date(SITE["updated"])}</time>. Corrections are logged in the <a href="{up}changelog/index.html">changelog</a>.</p>
+<p>Last updated <time datetime="{SITE["updated"]}">{long_date(SITE["updated"])}</time>.</p>
 </div>
 </footer>
 </body>
@@ -493,33 +491,6 @@ def render_project(p: dict) -> str:
     )
 
 
-# ---------------------------------------------------------------- changelog
-
-def render_changelog() -> str:
-    entries = []
-    for iso, lines in CHANGELOG:
-        items = "\n".join(f"<li>{esc(line)}</li>" for line in lines)
-        entries.append(f'<li><time datetime="{iso}">{long_date(iso)}</time><ul>\n{items}\n</ul></li>')
-    body = f"""<div class="page-top">
-<p class="back"><a href="../index.html">Home</a></p>
-<h1>Changelog</h1>
-<p class="lede">Dated releases and corrections. An error found after publishing is fixed the same day and logged here.</p>
-</div>
-
-<h2 id="entries">Entries</h2>
-<ol class="log">
-{chr(10).join(entries)}
-</ol>
-"""
-    return page(
-        title=f"Changelog | {brand()}",
-        description="Dated releases and corrections for this site.",
-        body=body,
-        depth=1,
-        path="changelog/",
-    )
-
-
 def write(rel: str, text: str) -> None:
     out = ROOT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -531,7 +502,6 @@ def main() -> None:
     write("index.html", render_home())
     for p in PROJECTS:
         write(f"projects/{p['slug']}/index.html", render_project(p))
-    write("changelog/index.html", render_changelog())
     (ROOT / ".nojekyll").touch()
 
 
