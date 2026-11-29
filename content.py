@@ -456,7 +456,6 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
              'completing the Caltech Post Graduate Program in AI and Machine Learning.'],
  'stats': [('12+', 'years building production software'),
            ('5TB+', 'of time-series data analysed daily on a platform I helped build'),
-           ('5,000+', 'daily transactions through back-end services I built for Citi'),
            ('6', 'GenAI workstreams built since June 2025')],
  'clients': 'Citi · Intuit · Morgan Stanley',
  'skill_groups': [('GenAI & LLM Engineering',

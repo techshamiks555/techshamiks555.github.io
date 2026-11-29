@@ -237,13 +237,13 @@ code { font-size: 0.9em; background: var(--wash); padding: 0.1em 0.35em; border-
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .prose-lg { font-size: 1.15rem; color: var(--muted); }
 .prose-lg p:first-child { color: var(--ink); }
-.stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3.5rem; }
+.stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3.5rem; }
 .stats li { background: var(--card-bg); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-card); }
 .stats strong { display: block; font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; margin-bottom: 0.6rem; }
 .stats span { color: var(--muted); font-size: 0.92rem; line-height: 1.45; display: block; }
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stats { grid-template-columns: 1fr; }
 }
 
 /* ---------------------------------------------------------- experience */
