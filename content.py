@@ -43,65 +43,10 @@ STATUS = {
 }
 
 # --------------------------------------------------------------------------
-# External sources. Each was opened on the date shown before being listed.
+# External links. Each was opened, or checked on the repository's main branch,
+# on the date in its comment before being listed.
 # --------------------------------------------------------------------------
-OPENED = "2026-11-11"
-
 REFS = {
-    # --- context, cost, attribution
-    "data-shapley": ("Data Shapley: Equitable Valuation of Data for Machine Learning", "https://arxiv.org/abs/1904.02868"),
-    "procut": ("ProCut: LLM Prompt Compression via Attribution Estimation", "https://arxiv.org/abs/2508.02053"),
-    "harness-cost": ("Control the Harness, Control the Cost", "https://arxiv.org/abs/2609.28919"),
-    "sclar": ("Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design", "https://arxiv.org/abs/2310.11324"),
-    "context-rot": ("Context Rot: How Increasing Input Tokens Impacts LLM Performance", "https://www.trychroma.com/research/context-rot"),
-    "anthropic-context": ("Effective context engineering for AI agents", "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"),
-    "manus": ("Context Engineering for AI Agents: Lessons from Building Manus", "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"),
-    "tokenscope": ("tokenscope", "https://pypi.org/project/tokenscope/"),
-    # --- judges
-    "reliability-validity": ("Reliability without Validity", "https://arxiv.org/abs/2606.19544"),
-    "who-drifted": ("Who Drifted: the System or the Judge?", "https://arxiv.org/abs/2606.15474"),
-    "nine-judges": ("Nine Judges, Two Effective Votes", "https://arxiv.org/abs/2605.29800"),
-    "judge-changes": ("When the Judge Changes, So Does the Measurement", "https://arxiv.org/abs/2607.08535"),
-    "moving-target": ("The Moving Target", "https://arxiv.org/abs/2607.02587"),
-    "judge-drift-post": ("LLM-as-Judge Drift: When Your Evaluator Upgrades and All Your Numbers Move", "https://tianpan.co/blog/2026-04-23-llm-judge-drift-evaluator-upgrade-phantom-regression"),
-    "anthropic-evals": ("Demystifying evals for AI agents", "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"),
-    "mt-bench-human": ("MT-Bench human judgments", "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments"),
-    "judgekit": ("judgekit", "https://pypi.org/project/judgekit/"),
-    "judgekeeper": ("judgekeeper", "https://pypi.org/project/judgekeeper/"),
-    "judgecheck": ("judgecheck", "https://pypi.org/project/judgecheck/"),
-    # --- preference data
-    "lists-emojis": ("From Lists to Emojis: How Format Bias Affects Model Alignment", "https://arxiv.org/abs/2409.11704"),
-    "long-way": ("A Long Way to Go: Investigating Length Correlations in RLHF", "https://arxiv.org/abs/2310.03716"),
-    "dir": ("Eliminating Inductive Bias in Reward Models with Information-Theoretic Guidance", "https://arxiv.org/abs/2512.23461"),
-    "data-algorithm": ("When Data is the Algorithm", "https://arxiv.org/abs/2511.10985"),
-    "nutrition-label": ("The Dataset Nutrition Label", "https://arxiv.org/abs/1805.03677"),
-    "helpsteer2": ("HelpSteer2", "https://arxiv.org/abs/2406.08673"),
-    "prefcleanbench": ("Clean First, Align Later (PrefCleanBench)", "https://arxiv.org/abs/2509.23564"),
-    "reward-hacking": ("Reward Hacking in Reinforcement Learning", "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/"),
-    "rlhf-book": ("Reinforcement Learning from Human Feedback", "https://rlhfbook.com/"),
-    # --- enterprise sandboxes, MCP
-    "agent-diff": ("Agent-Diff", "https://arxiv.org/abs/2602.11224"),
-    "terminal-bench": ("Terminal-Bench 2.0", "https://arxiv.org/abs/2601.11868"),
-    "mcp-agentbench": ("MCP-AgentBench", "https://arxiv.org/pdf/2509.09734"),
-    "terminal-agents": ("Terminal Agents Suffice for Enterprise Automation", "https://arxiv.org/abs/2604.00073"),
-    "automcp": ("From REST to MCP (AutoMCP)", "https://arxiv.org/abs/2507.16044"),
-    "mcpevol": ("MCPEvol-Bench", "https://arxiv.org/abs/2607.14642"),
-    "fde-bench": ("FDE-Bench", "https://arxiv.org/abs/2609.27571"),
-    "anthropic-tools": ("Writing effective tools for AI agents", "https://www.anthropic.com/engineering/writing-tools-for-agents"),
-    "mcp-test-harness": ("mcp-test-harness", "https://pypi.org/project/mcp-test-harness/"),
-    "snyk-agent-scan": ("snyk-agent-scan", "https://pypi.org/project/snyk-agent-scan/"),
-    # --- failure analysis
-    "agentrx": ("AgentRx: Diagnosing AI Agent Failures from Execution Trajectories", "https://arxiv.org/abs/2602.02475"),
-    "agentrx-blog": ("Microsoft Research's introduction to AgentRx", "https://www.microsoft.com/en-us/research/blog/systematic-debugging-for-ai-agents-introducing-the-agentrx-framework"),
-    "mast": ("Why Do Multi-Agent LLM Systems Fail? (MAST)", "https://arxiv.org/abs/2503.13657"),
-    "harnessfix": ("From Failed Trajectories to Reliable LLM Agents (HarnessFix)", "https://arxiv.org/abs/2606.06324"),
-    "scaffold-effect": ("The Scaffold Effect in Coding Agents", "https://arxiv.org/abs/2607.22585"),
-    "model-harness": ("Finding the Right Fit: Model-Harness Interactions across Agent Tasks", "https://arxiv.org/abs/2610.00917"),
-    "otel-genai": ("OpenTelemetry semantic conventions for Generative AI", "https://github.com/open-telemetry/semantic-conventions-genai"),
-    "langsmith-engine": ("LangSmith Engine", "https://langchain.com/blog/introducing-langsmith-engine"),
-    "braintrust-patterns": ("Braintrust Patterns", "https://docs.braintrust.dev/observe/patterns"),
-    "agentdebugx": ("agentdebugx", "https://pypi.org/project/agentdebugx/"),
-    # --- site
     "github-profile": ("GitHub profile", "https://github.com/techshamiks555"),
     # Supplied by the owner on 2026-11-30. Not opened by the build: LinkedIn requires sign-in.
     "linkedin": ("LinkedIn profile", "https://www.linkedin.com/in/techshamiks/"),
@@ -123,345 +68,14 @@ REFS = {
     "v2e-release-gate-folder": ("Release Gate folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/release-gate"),
     "v2e-release-gate-demo": ("Release Gate demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/release-gate/demo/demo.cast"),
     "v2e-workbench-video": ("Workbench walk-through video", "https://github.com/techshamiks555/voice-to-emdr/blob/main/product/demo/workbench.webm"),
+    # Source files behind the five capabilities, checked on main at e0989e7 on 2026-12-02.
+    "v2e-code-world": ("enterprise_sandbox/world.py", "https://github.com/techshamiks555/voice-to-emdr/blob/main/enterprise-sandbox/src/enterprise_sandbox/world.py"),
+    "v2e-code-judge": ("finetune_eval/judge.py", "https://github.com/techshamiks555/voice-to-emdr/blob/main/finetune-eval/src/finetune_eval/judge.py"),
+    "v2e-code-triage": ("agent_harness/triage.py", "https://github.com/techshamiks555/voice-to-emdr/blob/main/agent-harness/src/agent_harness/triage.py"),
+    "v2e-code-context": ("agent_harness/context.py", "https://github.com/techshamiks555/voice-to-emdr/blob/main/agent-harness/src/agent_harness/context.py"),
+    "v2e-code-prefaudit": ("finetune_eval/prefaudit.py", "https://github.com/techshamiks555/voice-to-emdr/blob/main/finetune-eval/src/finetune_eval/prefaudit.py"),
 }
 
-
-def ref(key, label=None):
-    """An inline link to a verified source."""
-    title, url = REFS[key]
-    return f'<a href="{url}">{label or title}</a>'
-
-
-# --------------------------------------------------------------------------
-# The loop the five projects form, in loop order.
-# --------------------------------------------------------------------------
-LOOP = [
-    ("Deploy", "legacy-integration-sandbox"),
-    ("Measure", "judge-health-check"),
-    ("Diagnose", "agent-trace-triage"),
-    ("Optimize", "context-pnl"),
-    ("Train", "preference-dataset-linter"),
-]
-
-# --------------------------------------------------------------------------
-# Projects, in build order.
-# Fields that do not exist yet (demo, ledger, repo links) are simply absent.
-# --------------------------------------------------------------------------
-PROJECTS = [
-    {
-        "slug": "context-pnl",
-        "name": "Context P&L",
-        "status": "design",
-        "summary": (
-            "A command-line tool and GitHub Action that price each component of an agent's context: "
-            "quality gained per 1,000 tokens, with confidence intervals and a CI gate."
-        ),
-        "card": (
-            "The design prices each component of an agent's context: quality gained per 1,000 tokens, "
-            "with intervals and a CI gate."
-        ),
-        "measure": (
-            "On two open-source agents: the share of always-loaded context tokens whose marginal value "
-            "cannot be told apart from zero, and what those tokens cost per 1,000 sessions. Each figure "
-            "will carry a paired-bootstrap 95% interval, a run date and a pinned model snapshot. If the "
-            "effects sit inside the intervals, this page will lead with the interval instead."
-        ),
-        "flow": [
-            ("Declare", "List the context as components in a config file: system-prompt sections, "
-                        "<code>SKILL.md</code> bundles, tool schemas, retrieved chunks, memory, few-shot examples."),
-            ("Ablate", "Run an eval suite with each component left out in turn, plus sampled Shapley."),
-            ("Attribute", "Give each component its change in quality, cost and latency."),
-            ("Price", "Price tokens by prefix position, cache hit rate and cache lifetime, using the "
-                      "providers' price pages on a stamped date."),
-            ("Bound", "Put a paired-bootstrap 95% interval on every figure."),
-            ("Report", "Write a profit-and-loss table, a JSON file, a README badge and a pull-request "
-                       "comment. The gate flags a pull request that adds a component with no positive value."),
-        ],
-        "how": (
-            "<p>Quality comes from programmatic checks, or from a pinned judge whose model family differs "
-            "from the system under test. Leave-one-out is reported as the baseline beside Shapley. Each "
-            "ledger row records the model snapshot ID, the temperature and the run date, and no reported "
-            "number comes from a model alias.</p>"
-        ),
-        "prior": [
-            ("procut", "LinkedIn, 2025. Estimates how much each prompt segment contributes to task "
-                       "performance and prunes the low-impact ones. The closest published method."),
-            ("data-shapley", "2019. Scores each training example's contribution to a model. The same "
-                             "attribution idea, applied here to context components."),
-            ("context-rot", "Chroma, July 2025. Reliability declines as input length grows, even on simple tasks."),
-            ("anthropic-context", "Anthropic, September 2025. Agents work best on a tight, chosen set of information."),
-            ("manus", "July 2025. Treats cache hit rate as a production metric, which is why the cost model is cache-aware."),
-            ("harness-cost", "September 2026. A router that moves work between models only where prompt caches are not disrupted."),
-            ("sclar", "2023. Prompt formatting alone moved accuracy by up to 76 points on one model, "
-                      "which is why intervals are mandatory here."),
-        ],
-        "tools": [
-            ("tokenscope", "A token-aware directory explorer for LLMs, by its own package summary."),
-        ],
-        "overlap": (
-            "<p>Attributing value to parts of a prompt is not new: ProCut already does it, and token-aware "
-            "tooling exists. What this design adds is an interval on every figure, cache-aware pricing, and a "
-            "pull-request gate.</p>"
-        ),
-        "risk": (
-            "<p>At an affordable eval budget, most components may be indistinguishable from noise. "
-            "If that happens, the result is the interval you need before pruning anything, and Shapley "
-            "drops out of the claim.</p>"
-        ),
-        "skills": ["Context engineering", "Evaluation frameworks", "Agent skills", "Cost optimization"],
-    },
-    {
-        "slug": "judge-health-check",
-        "name": "Judge Health Check",
-        "status": "design",
-        "summary": (
-            "A command-line tool and GitHub Action that test whether an LLM judge still agrees with "
-            "human gold labels, and fail CI when it does not."
-        ),
-        "card": (
-            "The design tests whether an LLM judge still agrees with human gold labels, and fails CI "
-            "when it does not."
-        ),
-        "measure": (
-            "Agreement between each pinned judge and a human-labelled gold set, as Gwet's AC2 and "
-            "Krippendorff's alpha. Bias under position, length and format probes. The effective number "
-            "of independent judges. The gap between a moving model alias and its pinned snapshot. "
-            "With a gold set of a few hundred items, only large drifts will be claimed."
-        ),
-        "flow": [
-            ("Load", "A gold set of human judgments and a rubric. The rubric is versioned and hash-stamped."),
-            ("Judge", "Four to six judges from different model families, each pinned to a snapshot. "
-                      "At least three runs at temperature 0, with the answer order swapped."),
-            ("Agree", "Agreement with the gold labels, as Gwet's AC2 and Krippendorff's alpha."),
-            ("Probe", "Bias probes for position, length and format."),
-            ("Count", "Error dependence between judges, reported as the effective number of independent judges."),
-            ("Compare", "A moving model alias against its pinned snapshot. A gap is flagged as a phantom regression."),
-            ("Gate", "CI fails when agreement drops, or when judge metadata is missing: snapshot, "
-                     "temperature, rubric hash."),
-        ],
-        "how": (
-            "<p>The drop is tested with a paired test or a sequential e-process, not a fixed floor. "
-            "Judge outputs are cached, so a reviewer can reproduce every figure without API keys.</p>"
-            "<p>The gold set is still an open decision. "
-            + ref("mt-bench-human") +
-            " are openly licensed (CC-BY-4.0) but general-domain. A legal-domain set would need expert time.</p>"
-        ),
-        "prior": [
-            ("who-drifted", "June 2026. Separates a real product change from a changed judge, using "
-                            "human-labelled anchors and an anytime-valid test. The basis for the gate."),
-            ("nine-judges", "May 2026. Nine judges with correlated errors behave like about two "
-                            "independent votes. The basis for the effective-judges figure."),
-            ("reliability-validity", "June 2026. Across 21 judges, exact-match agreement overstates "
-                                     "reliability, and some consistent judges carry strong position bias."),
-            ("judge-changes", "July 2026. Swapping the evaluator model shifts scores while the responses stay the same."),
-            ("moving-target", "July 2026. Trust-benchmark scores shift across open-source model release lines more than chance predicts."),
-            ("judge-drift-post", "Tian Pan, April 2026. A practitioner account of phantom regressions; "
-                                 "recommends pinning judge versions and logging judge metadata."),
-            ("anthropic-evals", "Anthropic, January 2026. Model-based graders should be calibrated against human experts."),
-        ],
-        "tools": [
-            ("judgekit", "Bias probes for LLM judges with bootstrap intervals: position, verbosity, "
-                         "self-preference, calibration and stability."),
-            ("judgekeeper", "A five-step check of an LLM judge: find, mark, measure, fix, re-check."),
-            ("judgecheck", "Validates LLM-as-judge reliability with inter-rater agreement."),
-        ],
-        "overlap": (
-            "<p>The overlap is large. Bias probes, agreement statistics and bootstrap intervals already "
-            "exist in these tools. What this design adds is narrower: Gwet's AC2, error dependence "
-            "between judges, alias-against-snapshot drift, and a packaged CI gate.</p>"
-        ),
-        "risk": (
-            "<p>The gold set. Openly licensed human judgments are general-domain, and a regulated-industry "
-            "gold set needs expert labelling time this project does not have. A check that is only "
-            "validated on general chat data says little about legal or financial tasks.</p>"
-        ),
-        "skills": ["Evaluation frameworks", "LLM-as-judge", "Autoraters", "Rubrics", "Gold human-rated sets"],
-    },
-    {
-        "slug": "preference-dataset-linter",
-        "name": "Preference Dataset Linter",
-        "status": "design",
-        "summary": (
-            "A command-line tool that reads a pairwise or ranked preference dataset from Hugging Face "
-            "and prints a one-page label of its biases."
-        ),
-        "card": (
-            "The design audits a preference dataset for length, format and position bias and prints "
-            "a one-page label."
-        ),
-        "measure": (
-            "For three public preference datasets: length, position and format bias, annotator agreement "
-            "where the dataset carries it, near-duplicate rate, ambiguity rate, refusal skew and language "
-            "mix. Every cell will be reproducible from a committed command. Small effects will be reported "
-            "as small."
-        ),
-        "flow": [
-            ("Read", "<code>prefaudit hf://&lt;dataset&gt;</code> loads a pairwise or ranked preference "
-                     "dataset from Hugging Face."),
-            ("Measure", "Length bias, position bias and format bias (bold, lists, emoji, links, affirmative "
-                        "tone). Annotator agreement where it exists. Near-duplicate rate, ambiguity rate, "
-                        "refusal skew, language mix."),
-            ("Print", "A one-page card, a JSON file and a snippet for the dataset card."),
-        ],
-        "how": (
-            "<p>Ambiguity rate counts pairs where the chosen and rejected responses are nearly the same. "
-            "The first release covers three public datasets and a comparison table across them.</p>"
-            "<p>A second half is deferred: training reward models on raw and cleaned splits to measure "
-            "whether a policy exploits the bias. That needs rented GPU time and is not planned without it.</p>"
-        ),
-        "prior": [
-            ("lists-emojis", "2024. Preference models, human evaluators included, favour lists, links, "
-                             "bold text and emojis, and a small share of biased data is enough to inject the bias."),
-            ("long-way", "2023. Response length drives much of the gain from RLHF, and reward models "
-                         "absorb the length preference from their training data."),
-            ("dir", "December 2025. Addresses length, sycophancy and format bias in reward-model training data."),
-            ("data-algorithm", "November 2025. A systematic study of open preference-optimization datasets."),
-            ("prefcleanbench", "2025. Benchmarks 13 methods for cleaning noisy preference data."),
-            ("nutrition-label", "2018. The idea of a standard one-page label for a dataset."),
-            ("helpsteer2", "2024. An openly licensed preference dataset, and a candidate for one of the three cards."),
-            ("reward-hacking", "Lilian Weng, November 2024. Background on how reward flaws get exploited."),
-            ("rlhf-book", "Nathan Lambert. A book on RLHF, including reward modeling."),
-        ],
-        "tools": [],
-        "overlap": (
-            "<p>The biases themselves are well documented in the papers above, and PrefCleanBench "
-            "already compares methods that clean them. This design stops earlier: it measures and "
-            "labels, and does not clean or retrain.</p>"
-            "<p>No existing open-source tool that prints this label from a Hugging Face dataset was "
-            "confirmed on 11 November 2026. That describes what was checked, not proof that none exists.</p>"
-        ),
-        "risk": (
-            "<p>The effects may be modest, and the comparison table names other people's datasets. "
-            "Every cell has to be reproducible and the wording has to stay descriptive. Without the "
-            "deferred half, a label shows a bias in the data, not that a trained model exploits it.</p>"
-        ),
-        "skills": ["Preference data", "Reward modeling", "Data curation"],
-    },
-    {
-        "slug": "legacy-integration-sandbox",
-        "name": "Legacy Integration Sandbox",
-        "status": "design",
-        "summary": (
-            "A hostile enterprise in Docker Compose where an agent must build a working connector, "
-            "checked by programmatic verifiers."
-        ),
-        "card": (
-            "The design is a hostile enterprise in Docker Compose where an agent must build a working "
-            "connector, checked by verifiers."
-        ),
-        "measure": (
-            "Per task, whether the connector passes contract tests, a closed-world before-and-after "
-            "state diff, and security probes. A human-baseline row or a leaderboard will appear only "
-            "if real, timed runs exist."
-        ),
-        "flow": [
-            ("Stand up the sandbox", "One Docker Compose file starts six systems.", [
-                "SOAP endpoint with WSDL drift",
-                "Rate-limited REST API with broken cursor pagination",
-                "SFTP flat-file drop",
-                "Undocumented SQL schema",
-                "OIDC single sign-on with a mandatory audit log",
-                "ERPNext as the system of record",
-            ]),
-            ("Build a connector", "An agent or a person builds an MCP server, a connector or an agent "
-                                  "skill. A task requires idempotent writes, an audit trail and scope-limited tools."),
-            ("Verify", "<code>verify</code> runs contract tests, a closed-world before-and-after state "
-                       "diff, and security probes: prompt injection through tool output, scope creep, secret leakage."),
-        ],
-        "how": (
-            "<p>Every check is programmatic. There is no LLM judge. Existing MCP test tooling and an "
-            "agent security scanner are reused as graders rather than rebuilt, and an automated "
-            "MCP-server generator is planned as a baseline row.</p>"
-        ),
-        "prior": [
-            ("agent-diff", "February 2026. Enterprise API tasks graded by a state diff rather than by "
-                           "matching traces. The verifier idea used here."),
-            ("fde-bench", "September 2026. 136 Docker, Compose and Kubernetes deployment tasks graded "
-                          "by programmatic checks. The name is taken, so this project does not call itself an FDE benchmark."),
-            ("mcpevol", "July 2026. Agents get less accurate when the MCP tools they use change. "
-                        "Related to the drifting SOAP contract here."),
-            ("mcp-agentbench", "2025. Agents on MCP tools, graded by an LLM judge. This design uses programmatic checks instead."),
-            ("automcp", "2025. Generates MCP servers from OpenAPI contracts. The planned baseline."),
-            ("terminal-bench", "January 2026. 89 hard command-line tasks based on real workflows."),
-            ("terminal-agents", "March 2026. Argues a terminal-only coding agent can match tool-heavy agents on enterprise tasks."),
-            ("anthropic-tools", "Anthropic, September 2025. Principles for designing the tools an agent calls."),
-        ],
-        "tools": [
-            ("mcp-test-harness", "A pytest-style testing framework for MCP servers."),
-            ("snyk-agent-scan", "An agent supply-chain security scanner."),
-        ],
-        "overlap": (
-            "<p>State-diff grading, MCP benchmarks and MCP test tooling all exist. What is different "
-            "here is the environment: legacy protocols, a contract that drifts and a mandatory audit "
-            "trail in one sandbox, with building the connector as the task.</p>"
-        ),
-        "risk": (
-            "<p>Scope. A full benchmark needs many tasks, timed human baselines and a leaderboard, "
-            "which is weeks of work and is not planned without outside compute or funding. So this "
-            "stays a design. A smaller build would be the Compose stack, the verifier, two or three "
-            "tasks and one recorded agent run.</p>"
-        ),
-        "skills": ["MCP servers", "Agent skills", "Sandboxed environments", "Verifiers"],
-    },
-    {
-        "slug": "agent-trace-triage",
-        "name": "Agent Trace Triage",
-        "status": "design",
-        "summary": (
-            "Labels agent failures from traces and compares failure patterns across model releases."
-        ),
-        "card": (
-            "The design labels agent failures from traces and compares failure patterns across model releases."
-        ),
-        "measure": (
-            "The distribution of failure classes for each model snapshot, harness and task suite, "
-            "and the measured effect of each harness fix. This project is recommended to stay a "
-            "design, so it may never be measured here."
-        ),
-        "flow": [
-            ("Ingest", "Traces in OpenTelemetry GenAI format, from Langfuse, LangSmith or OTLP exports."),
-            ("Classify", "Each failure gets a class from the AgentRx taxonomy. No new taxonomy is invented."),
-            ("Fingerprint", "The distribution of failure classes for each model snapshot, harness and task suite."),
-            ("Compare", "Fingerprints side by side across model releases."),
-            ("Patch", "A catalog that maps each class to a harness fix and its measured effect: "
-                      "tool-result schema validation, step budgets, reflection checkpoints, re-grounding."),
-        ],
-        "how": (
-            "<p>Constraint checks run before any LLM judge. If this is built, each comparison needs "
-            "hundreds of trials per cell with a paired bootstrap, and raw traces have to be archived, "
-            "because a retired model snapshot cannot be replayed.</p>"
-        ),
-        "prior": [
-            ("agentrx", "Microsoft Research, 2026. A failure taxonomy and a benchmark of annotated "
-                        "failed trajectories, with open code and data ("
-                        + ref("agentrx-blog", "introduction") + "). The taxonomy this design reuses."),
-            ("mast", "2025. 14 failure modes of multi-agent systems in three categories, from more than 1,600 labelled logs."),
-            ("harnessfix", "June 2026. Traces failed runs to the harness components that caused them and makes scoped fixes."),
-            ("scaffold-effect", "2026. Harness choice is a hidden variable in coding-agent evaluation. "
-                                "Already uses the term failure fingerprints."),
-            ("model-harness", "October 2026. Model rankings change with the harness, so the two should be evaluated together."),
-            ("otel-genai", "The trace format this design reads."),
-        ],
-        "tools": [
-            ("langsmith-engine", "LangChain, public beta since May 2026. Groups failures from production "
-                                 "traces into named issues, traces root causes and drafts fixes and evaluators."),
-            ("braintrust-patterns", "Public preview. A scheduled automation that finds recurring problems "
-                                    "in traces and saves them with evidence and suggested fixes."),
-            ("agentdebugx", "An open-source error analysis, tracing and recovery framework for agentic systems."),
-        ],
-        "overlap": (
-            "<p>The overlap is high. Clustering failures from traces, proposing fixes and tracking "
-            "whether they recur already ship inside commercial platforms, and the fingerprint idea is "
-            "already in print. The honest options are to keep this as a design, or to turn it into a "
-            "contribution to an existing project, such as failure-class tags for an open tracing tool.</p>"
-        ),
-        "risk": (
-            "<p>It would duplicate shipped products. The second risk is reproducibility: comparing "
-            "releases only works if raw traces are archived before a model snapshot is retired.</p>"
-        ),
-        "skills": ["Trajectory review", "Harness engineering", "Tracing and observability"],
-    },
-]
 
 # --------------------------------------------------------------------------
 # Résumé content, taken from the owner's CV (November 2026).
@@ -701,6 +315,86 @@ V2E = {
         ("Rules decide urgency and deadline", "rules"),
         ("A person reviews and signs", "human"),
         ("eMDR draft to a local mock gateway only", "mock"),
+    ],
+    # Five capabilities inside the modules. They were five separate designs on this site until
+    # 2 December 2026; the code turned out to exist in Voice-to-eMDR. Written for this portfolio
+    # from each module's code and ledger at commit e0989e7; no number appears without its ledger row.
+    "highlights": [
+        {
+            "slug": "legacy-integration-sandbox",
+            "stage": "Deploy",
+            "name": "Legacy integration sandbox",
+            "module": "enterprise-sandbox",
+            "code": "v2e-code-world",
+            "text": (
+                "A seeded synthetic enterprise to deploy agents into: SOAP with WSDL drift, REST with a broken "
+                "cursor, rate limits and outages, file drops with change files, a quality database with cryptic "
+                "names and an append-only audit table, and a sandbox OIDC provider. Agents work through scoped "
+                "tools with idempotent, audited writes; a stricter hidden check diffs the final state and is "
+                "never used as reward."
+            ),
+            "evidence": (
+                "Baselines in ledger rows ES-L001 to ES-L030, including reward hack RH-001, found and patched "
+                "(ES-L010, ES-L016). The Compose stack could not be verified on the build host's podman."
+            ),
+        },
+        {
+            "slug": "judge-health-check",
+            "stage": "Measure",
+            "name": "Judge health check",
+            "module": "finetune-eval",
+            "code": "v2e-code-judge",
+            "text": (
+                "Checks an LLM judge against MT-Bench human votes before its scores are used: Gwet's AC2 and "
+                "Krippendorff's alpha with intervals, verdicts that flip when the answer order is swapped, "
+                "agreement across three runs at temperature zero, preference for the longer answer, and the "
+                "effective number of independent judges from their error correlation."
+            ),
+            "evidence": "Ledger rows FE-L001 to FE-L014, for two local judges beside GPT-4's published verdicts.",
+        },
+        {
+            "slug": "agent-trace-triage",
+            "stage": "Diagnose",
+            "name": "Agent trace triage",
+            "module": "agent-harness",
+            "code": "v2e-code-triage",
+            "text": (
+                "Checks a failed agent trajectory against its constraints step by step, then labels the first "
+                "violation with one AgentRx category through a stated mapping that can be audited."
+            ),
+            "evidence": (
+                "Run on the archived failed trajectories (labels in ledger/raw/triage.jsonl) and shown in the "
+                "module's demo; no ledger row yet."
+            ),
+        },
+        {
+            "slug": "context-pnl",
+            "stage": "Optimize",
+            "name": "Context P&L",
+            "module": "agent-harness",
+            "code": "v2e-code-context",
+            "text": (
+                "Prices each component of a prompt's context: the quality it buys per 1,000 tokens, from exact or "
+                "sampled Shapley values beside leave-one-out, with prompt-cache reuse counted separately."
+            ),
+            "evidence": "Code and known-answer tests; no ledger row yet.",
+        },
+        {
+            "slug": "preference-data-audit",
+            "stage": "Train",
+            "name": "Preference-data audit",
+            "module": "finetune-eval",
+            "code": "v2e-code-prefaudit",
+            "text": (
+                "The label a preference dataset should carry before any DPO run: length, position and format "
+                "bias, near-duplicate pairs, duplicate prompts, refusal skew and language mix, each rate with a "
+                "seeded bootstrap interval."
+            ),
+            "evidence": (
+                "Run on the MT-Bench human preferences and the module's coding pairs: ledger rows FE-L300 to "
+                "FE-L325."
+            ),
+        },
     ],
     # Module order and one-line summaries, from the README's module table (numbers left to the claims).
     "modules": [

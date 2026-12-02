@@ -52,6 +52,24 @@ uv run fe-eval replay-judge --judge qwen3-4b --items 2
 uv run pytest -q</code></pre></dd>
 </dl>
 
+<h2 id="highlights">Highlights</h2>
+<p class="note">Written for this portfolio from the module's code and ledger at commit <code>e0989e7</code>. The sections after it are imported unchanged.</p>
+<ol class="highlights highlights--page">
+<li id="judge-health-check" class="highlight">
+<p class="highlight-stage">Measure</p>
+<h3>Judge health check</h3>
+<p class="highlight-text">Checks an LLM judge against MT-Bench human votes before its scores are used: Gwet&#x27;s AC2 and Krippendorff&#x27;s alpha with intervals, verdicts that flip when the answer order is swapped, agreement across three runs at temperature zero, preference for the longer answer, and the effective number of independent judges from their error correlation.</p>
+<p class="highlight-evidence"><span>Evidence</span>Ledger rows FE-L001 to FE-L014, for two local judges beside GPT-4&#x27;s published verdicts.</p>
+<p class="links"><a class="text-link" href="https://github.com/techshamiks555/voice-to-emdr/blob/main/finetune-eval/src/finetune_eval/judge.py">Code: finetune_eval/judge.py <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+</li>
+<li id="preference-data-audit" class="highlight">
+<p class="highlight-stage">Train</p>
+<h3>Preference-data audit</h3>
+<p class="highlight-text">The label a preference dataset should carry before any DPO run: length, position and format bias, near-duplicate pairs, duplicate prompts, refusal skew and language mix, each rate with a seeded bootstrap interval.</p>
+<p class="highlight-evidence"><span>Evidence</span>Run on the MT-Bench human preferences and the module&#x27;s coding pairs: ledger rows FE-L300 to FE-L325.</p>
+<p class="links"><a class="text-link" href="https://github.com/techshamiks555/voice-to-emdr/blob/main/finetune-eval/src/finetune_eval/prefaudit.py">Code: finetune_eval/prefaudit.py <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+</li>
+</ol>
 <h2 id="demo">Demo</h2>
 <div class="prose">
 <p><code>demo/demo.cast</code> (asciinema), recorded from <code>demo/demo.sh</code>: judge items replayed from the committed cache for both judge families with their verdicts checked against the raw file, then the coding and serving report rebuilt from the raw files.</p>

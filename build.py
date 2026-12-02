@@ -15,10 +15,9 @@ import json
 import re
 from pathlib import Path
 
-from content import CV, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS, V2E
+from content import CV, REFS, SITE, STATUS, V2E
 
 ROOT = Path(__file__).resolve().parent
-BY_SLUG = {p["slug"]: p for p in PROJECTS}
 
 
 def esc(text: str) -> str:
@@ -259,6 +258,27 @@ def v2e_links(e: dict, up: str) -> str:
     return f'<ul class="refs">\n{items}\n</ul>'
 
 
+def v2e_highlights_for(module: str) -> list[dict]:
+    return [h for h in V2E["highlights"] if h["module"] == module]
+
+
+def render_highlight(h: dict, *, home: bool, entries_by_slug: dict) -> str:
+    code_label, code_url = REFS[h["code"]]
+    where = ""
+    if home:
+        m = entries_by_slug[h["module"]]
+        where = f'<p class="highlight-module">In <a href="{m["path"]}index.html#highlights">{esc(m["title"])}</a></p>\n'
+    tag = "h4" if home else "h3"
+    hid = f'hl-{h["slug"]}' if home else h["slug"]
+    return f"""<li id="{hid}" class="highlight">
+<p class="highlight-stage">{esc(h["stage"])}</p>
+<{tag}>{esc(h["name"])}</{tag}>
+{where}<p class="highlight-text">{esc(h["text"])}</p>
+<p class="highlight-evidence"><span>Evidence</span>{md_inline(h["evidence"].replace("ledger/raw/triage.jsonl", "`ledger/raw/triage.jsonl`"))}</p>
+<p class="links"><a class="text-link" href="{esc(code_url)}">Code: {esc(code_label)} {icon("out")}</a></p>
+</li>"""
+
+
 def render_v2e_page(e: dict) -> str:
     depth = e["path"].count("/")
     up = "../" * depth
@@ -282,6 +302,14 @@ def render_v2e_page(e: dict) -> str:
 </figure>"""
 
     sections = []
+    mine = v2e_highlights_for(e["slug"])
+    if mine:
+        items = "\n".join(render_highlight(h, home=False, entries_by_slug={}) for h in mine)
+        sections.append(f"""<h2 id="highlights">Highlights</h2>
+<p class="note">Written for this portfolio from the module's code and ledger at commit <code>{esc(V2E["commit"])}</code>. The sections after it are imported unchanged.</p>
+<ol class="highlights highlights--page">
+{items}
+</ol>""")
     for heading, anchor in (("Demo", "demo"), ("How it works", "how"), ("Evals, serving and agents", "evals"),
                             ("Built on", "built-on"), ("Evidence ledger", "evidence"),
                             ("What went wrong", "what-went-wrong"), ("Skills shown", "skills")):
@@ -325,6 +353,19 @@ def render_v2e_home(entries: list[dict]) -> str:
     flow = "".join(
         f'<li>{esc(step)}<span class="{tag_class.get(who, "flow-tag")}">{esc(who)}</span></li>' for step, who in V2E["flow"]
     )
+    by_slug = {e["slug"]: e for e in entries}
+
+    def includes(slug: str) -> str:
+        hs = v2e_highlights_for(slug)
+        if not hs:
+            return ""
+        links = "".join(f'<li><a href="#hl-{h["slug"]}">{esc(h["name"])}</a></li>' for h in hs)
+        return f'\n<div class="module-includes"><span>Includes</span><ul>{links}</ul></div>'
+
+    used = [k for k in ("runnable", "demo", "design") if any(e["key"] == k for e in entries)]
+    legend = "\n".join(f"<dt>{status_label(k)}</dt><dd>{esc(STATUS[k][1])}</dd>" for k in used)
+    highlights = "\n".join(render_highlight(h, home=True, entries_by_slug=by_slug) for h in V2E["highlights"])
+
     cards = []
     for n, e in enumerate(modules, 1):
         cards.append(f"""<li class="module-card">
@@ -332,7 +373,7 @@ def render_v2e_home(entries: list[dict]) -> str:
 <h4><a href="{e["path"]}index.html">{esc(e["title"])}</a></h4>
 {status_label(e["key"])}
 <p class="module-summary">{esc(e["summary"])}</p>
-<p class="module-claim"><span>Claim</span>{esc(e["claim"])}</p>
+<p class="module-claim"><span>Claim</span>{esc(e["claim"])}</p>{includes(e["slug"])}
 <p class="links"><a class="text-link" href="{e["path"]}index.html">Read more {icon("arrow")}</a></p>
 </li>""")
     repo = REFS[V2E["repo"]][1]
@@ -357,61 +398,19 @@ def render_v2e_home(entries: list[dict]) -> str:
 <ol class="module-grid">
 {chr(10).join(cards)}
 </ol>
-<p class="note">Each claim cites a row in that module's evidence ledger, with its raw result file, run date, pinned model snapshot and interval. Imported from the repository's site export at commit <code>{esc(V2E["commit"])}</code>.</p>"""
+<p class="note">Each claim cites a row in that module's evidence ledger, with its raw result file, run date, pinned model snapshot and interval. Imported from the repository's site export at commit <code>{esc(V2E["commit"])}</code>.</p>
+<dl class="key key--legend">
+{legend}
+</dl>
+
+<h3 id="inside" class="sub-title">Inside the modules</h3>
+<p class="prose"><strong>{esc(SITE["headline"])}.</strong> {esc(SITE["positioning"])} Five pieces of that work, from deployment to training data, and the module each one lives in:</p>
+<ol class="highlights">
+{highlights}
+</ol>"""
 
 
 def render_home() -> str:
-    statuses = {p["status"] for p in PROJECTS}
-    if statuses == {"design"}:
-        standing = (
-            f"<p><strong>Where this stands on {long_date(SITE['updated'])}.</strong> "
-            "All five are designs. Nothing in them is built or measured, so their pages show no result. "
-            "Each says what will be measured and what already exists elsewhere.</p>"
-        )
-    else:
-        counts = ", ".join(
-            f"{sum(p['status'] == k for p in PROJECTS)} {STATUS[k][0].lower()}" for k in ("runnable", "demo", "design")
-        )
-        standing = f"<p><strong>Where this stands on {long_date(SITE['updated'])}.</strong> {esc(counts)}.</p>"
-
-    key_rows = "\n".join(
-        f"<dt>{status_label(k)}</dt><dd>{esc(STATUS[k][1])}</dd>" for k in ("design", "demo", "runnable")
-    )
-
-    loop_items = "\n".join(
-        f'<li><a href="projects/{slug}/index.html">{esc(verb)}</a><span>{esc(BY_SLUG[slug]["name"])}</span></li>'
-        for verb, slug in LOOP
-    )
-
-    cards = []
-    for n, p in enumerate(PROJECTS, 1):
-        built = " is-built" if p["status"] != "design" else ""
-        claim = p.get("claim") or f"No measured result yet. {p['card']}"
-        links = [f'<a class="text-link" href="projects/{p["slug"]}/index.html">Read the design {icon("arrow")}</a>']
-        if p.get("demo_url"):
-            links.insert(0, f'<a class="text-link" href="{esc(p["demo_url"])}">Watch the demo</a>')
-        if p.get("run_url"):
-            links.insert(1 if p.get("demo_url") else 0, f'<a class="text-link" href="{esc(p["run_url"])}">Run it</a>')
-        steps = "".join(f"<li>{esc(node[0])}</li>" for node in p["flow"])
-        caption = "Planned flow. Not built yet." if p["status"] == "design" else "How a run moves through the tool."
-        cards.append(
-            f"""<li class="project{built}">
-<div class="project-copy">
-<p class="project-num">{n:02d}</p>
-<h3 class="project-title"><a href="projects/{p["slug"]}/index.html">{esc(p["name"])}</a></h3>
-{status_label(p["status"])}
-<p class="project-claim">{esc(claim)}</p>
-{chips(p["skills"])}
-<p class="links">{" ".join(links)}</p>
-</div>
-<div class="project-visual{built}" aria-hidden="true">
-<p class="window-bar"><span></span><span></span><span></span><em>{esc(p["slug"])}</em></p>
-<ol class="mini-flow">{steps}</ol>
-<p class="window-caption">{caption}</p>
-</div>
-</li>"""
-        )
-
     stack = []
     for _, items in CV["skill_groups"]:
         stack.extend(items)
@@ -527,29 +526,6 @@ def render_home() -> str:
 <h2 id="projects-title" class="section-title">Six modules, <mark>one product</mark>.</h2>
 <p class="section-lede">{esc(V2E["name"])}: {esc(V2E["summary"][0].lower() + V2E["summary"][1:])} {esc(V2E["tagline"])}</p>
 {render_v2e_home(v2e)}
-
-<div class="designs">
-<p class="eyebrow">Designs · {esc(SITE["headline"])}</p>
-<h3 id="designs" class="designs-title">Five designs, <mark>not built yet</mark>.</h3>
-<p class="section-lede">{esc(SITE["positioning"])}</p>
-<div class="standing">
-{standing}
-<dl class="key">
-{key_rows}
-</dl>
-<p class="note">A dashed outline marks something planned. It turns solid when the thing exists.</p>
-</div>
-<h3 id="loop" class="sub-title">The loop</h3>
-<p class="prose">{esc(SITE["tagline"])} The five projects share one synthetic enterprise sandbox and read as a single loop.</p>
-<ol class="loop">
-{loop_items}
-</ol>
-<p class="loop-note">Training signal from step 5 feeds the next deployment in step 1.</p>
-<h3 class="sub-title">Designs, in build order</h3>
-<ol class="projects">
-{chr(10).join(cards)}
-</ol>
-</div>
 </div>
 </section>
 
@@ -588,123 +564,6 @@ def render_home() -> str:
     )
 
 
-# ------------------------------------------------------------- project page
-
-def render_flow(p: dict) -> str:
-    nodes = []
-    for node in p["flow"]:
-        title, text = node[0], node[1]
-        extra = ""
-        if len(node) > 2:
-            extra = '\n<ul class="systems">\n' + "\n".join(f"<li>{esc(s)}</li>" for s in node[2]) + "\n</ul>"
-        nodes.append(f"<li><strong>{esc(title)}</strong><p>{text}</p>{extra}</li>")
-    built = " is-built" if p["status"] != "design" else ""
-    caption = (
-        "Design diagram. Nothing in it is built yet."
-        if p["status"] == "design"
-        else "How a run moves through the tool."
-    )
-    return f"""<figure>
-<ol class="flow{built}">
-{chr(10).join(nodes)}
-</ol>
-<figcaption>{caption}</figcaption>
-</figure>"""
-
-
-def render_refs(items: list) -> str:
-    return '<ul class="refs">\n' + "\n".join(
-        f"<li>{ref_link(key)}. {text}</li>" for key, text in items
-    ) + "\n</ul>"
-
-
-def render_project(p: dict) -> str:
-    label, _ = STATUS[p["status"]]
-    is_design = p["status"] == "design"
-
-    claim = p.get("claim")
-    if claim:
-        claim_html = f"<p>{esc(claim)}</p>"
-    else:
-        claim_html = f"<p>No measured result yet.</p>\n<p><strong>What will be measured.</strong> {esc(p['measure'])}</p>"
-
-    run_html = p.get("run_html") or "<p>Not runnable yet.</p>"
-
-    demo_block = ""
-    if p.get("demo_html"):
-        demo_block = f'\n<h2 id="demo">Demo</h2>\n{p["demo_html"]}\n'
-
-    ledger_block = ""
-    if p.get("evidence_html"):
-        ledger_block = f'\n<h2 id="evidence">Evidence ledger</h2>\n{p["evidence_html"]}\n'
-
-    tools_block = ""
-    if p["tools"]:
-        tools_block = f"\n<h3>Closest existing tools</h3>\n{render_refs(p['tools'])}"
-
-    risk_title = "Main risk" if is_design else "What went wrong"
-    skills_title = "Skills this project is designed to show" if is_design else "Skills shown"
-
-    links = p.get("links") or []
-    if links:
-        links_html = '<ul class="refs">\n' + "\n".join(
-            f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in links
-        ) + "\n</ul>"
-    else:
-        links_html = "<p>No public repository yet. It will be linked here when one exists.</p>"
-
-    body = f"""<div class="page-top">
-<p class="back"><a href="../../index.html#projects">All projects</a></p>
-<h1>{esc(p["name"])}</h1>
-<p class="lede">{esc(p["summary"])}</p>
-</div>
-
-<dl class="ledger">
-<dt>Status</dt>
-<dd>{status_label(p["status"])}<span class="when">as of <time datetime="{SITE["updated"]}">{long_date(SITE["updated"])}</time></span></dd>
-<dt>Claim</dt>
-<dd>{claim_html}</dd>
-<dt>Run it</dt>
-<dd>{run_html}</dd>
-</dl>
-{demo_block}
-<h2 id="how">How it works</h2>
-{render_flow(p)}
-<div class="prose how">
-{p["how"]}
-</div>
-
-<h2 id="built-on">Built on</h2>
-<h3>Prior art</h3>
-{render_refs(p["prior"])}{tools_block}
-<h3>Overlap</h3>
-<div class="prose">
-{p["overlap"]}
-</div>
-<p class="note">Every link in this section was opened on {long_date(OPENED)}.</p>
-{ledger_block}
-<h2 id="risk">{risk_title}</h2>
-<div class="prose">
-{p["risk"]}
-</div>
-
-<h2 id="skills">{skills_title}</h2>
-<p class="prose">{esc(", ".join(p["skills"]))}.</p>
-
-<h2 id="links">Links</h2>
-<div class="prose">
-{links_html}
-</div>
-"""
-    return page(
-        title=f"{p['name']}: {label} | {brand()}",
-        description=p["summary"],
-        body=body,
-        depth=2,
-        path=f"projects/{p['slug']}/",
-    )
-
-
 def write(rel: str, text: str) -> None:
     out = ROOT / rel
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -714,8 +573,6 @@ def write(rel: str, text: str) -> None:
 
 def main() -> None:
     write("index.html", render_home())
-    for p in PROJECTS:
-        write(f"projects/{p['slug']}/index.html", render_project(p))
     for e in v2e_entries():
         write(f"{e['path']}index.html", render_v2e_page(e))
     (ROOT / ".nojekyll").touch()

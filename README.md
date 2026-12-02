@@ -1,8 +1,8 @@
 # Shamik Santra · Portfolio
 
-Status as of 2 December 2026: Voice-to-eMDR is **Demo on bundled data** (three modules **Runnable**, three **Demo on bundled data**); the five designs are **Design (not built)**.
+Status as of 2 December 2026: Voice-to-eMDR is **Demo on bundled data**; of its six modules, three are **Runnable** and three **Demo on bundled data**.
 
-This repository holds a static site: a home page built from the owner's CV, in the order about, skills, projects, experience and education, contact; pages for Voice-to-eMDR and its six modules, imported from that repository's site export; and five design summaries. The look follows a warm editorial portfolio style: off-white canvas, heavy Inter headings, a cyan accent and a mustard highlighter, with light and dark themes that follow the system setting. It shows each project at its true status: every Voice-to-eMDR number cites a ledger row in that repository, and the five designs show no result because none exists yet.
+This repository holds a static site: a home page built from the owner's CV, in the order about, skills, projects, experience and education, contact; and pages for Voice-to-eMDR and its six modules, imported from that repository's site export. The look follows a warm editorial portfolio style: off-white canvas, heavy Inter headings, a cyan accent and a mustard highlighter, with light and dark themes that follow the system setting. It shows each module at its true status, and every number cites a ledger row in that repository.
 
 AI agents wrote this site's code and text under the owner's direction and review.
 
@@ -10,8 +10,7 @@ AI agents wrote this site's code and text under the owner's direction and review
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home: hero, about, skills, projects (Voice-to-eMDR and its six modules, then the five designs and their loop), experience and education, contact |
-| `projects/<name>/index.html` | One page per design, all on the same template |
+| `index.html` | Home: hero, about, skills, projects (Voice-to-eMDR, its six modules and five capabilities inside them), experience and education, contact |
 | `projects/voice-to-emdr/` | Voice-to-eMDR and one page per module, rendered from `imports/voice-to-emdr/` |
 | `imports/voice-to-emdr/` | The Voice-to-eMDR site export and Workbench video, copied unchanged (see its `SOURCE.md`; AGPL-3.0-or-later) |
 | `assets/site.css` | The only stylesheet. No JavaScript, no trackers, no forms |
@@ -23,7 +22,7 @@ AI agents wrote this site's code and text under the owner's direction and review
 
 The six Voice-to-eMDR modules: Ontology Studio, Fine-Tune and Eval, Agent Harness, Enterprise Sandbox, Voice Intake, Release Gate.
 
-The five designs, in build order: Context P&L, Judge Health Check, Preference Dataset Linter, Legacy Integration Sandbox, Agent Trace Triage.
+Five capabilities inside them, listed in `V2E["highlights"]` in `content.py`: legacy integration sandbox (Enterprise Sandbox), judge health check and preference-data audit (Fine-Tune and Eval), agent trace triage and context P&L (Agent Harness). Until 2 December 2026 these were five separate designs on this site, labelled Design (not built); the code turned out to exist in Voice-to-eMDR, so the designs were removed. Their pages remain in the git history.
 
 ## Publish it on GitHub Pages
 
@@ -67,9 +66,8 @@ To update the CV content, edit `CV` in `content.py`. To update the résumé down
 - Every external link is in the verified list.
 - Each page has one `h1`, a language, a viewport, the AI-authorship note and a last-updated date.
 - No scripts, iframes or forms.
-- A design page says "No measured result yet" and "Not runnable yet" and shows no demo or ledger block.
 - Each Voice-to-eMDR page shows its status label and its claim exactly as exported, and every line of the imported `page.md` appears on it (only Links may drop a line whose address is not verified).
-- "How it works" prose stays within 150 words; each page lists three to five skills.
+- Each capability appears on the home page and on its module's page with its evidence line, and any number in it cites a ledger row.
 - Text and meaningful borders meet WCAG AA contrast in the light and dark schemes.
 
 ## Licences

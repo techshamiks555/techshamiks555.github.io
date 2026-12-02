@@ -53,6 +53,17 @@ uv run sandbox episode --policy random --task rest_sync --seed 0 --difficulty 1
 uv run sandbox ledger</code></pre></dd>
 </dl>
 
+<h2 id="highlights">Highlights</h2>
+<p class="note">Written for this portfolio from the module's code and ledger at commit <code>e0989e7</code>. The sections after it are imported unchanged.</p>
+<ol class="highlights highlights--page">
+<li id="legacy-integration-sandbox" class="highlight">
+<p class="highlight-stage">Deploy</p>
+<h3>Legacy integration sandbox</h3>
+<p class="highlight-text">A seeded synthetic enterprise to deploy agents into: SOAP with WSDL drift, REST with a broken cursor, rate limits and outages, file drops with change files, a quality database with cryptic names and an append-only audit table, and a sandbox OIDC provider. Agents work through scoped tools with idempotent, audited writes; a stricter hidden check diffs the final state and is never used as reward.</p>
+<p class="highlight-evidence"><span>Evidence</span>Baselines in ledger rows ES-L001 to ES-L030, including reward hack RH-001, found and patched (ES-L010, ES-L016). The Compose stack could not be verified on the build host&#x27;s podman.</p>
+<p class="links"><a class="text-link" href="https://github.com/techshamiks555/voice-to-emdr/blob/main/enterprise-sandbox/src/enterprise_sandbox/world.py">Code: enterprise_sandbox/world.py <svg class="icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+</li>
+</ol>
 <h2 id="demo">Demo</h2>
 <div class="prose">
 <p><code>demo/demo.cast</code> (asciinema, about fifteen seconds), recorded from <code>demo/demo.sh</code>: a naive policy loses lot numbers to WSDL drift and fails the hidden check while the oracle passes; a random policy earns nothing; the Workbench tests refuse an unsigned export, a lowered outcome with one approver and a stale login; the ledger regenerates from raw episodes.</p>

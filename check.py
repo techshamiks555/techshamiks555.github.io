@@ -15,7 +15,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-from content import PROJECTS, REFS, SITE, STATUS
+from content import REFS, SITE, STATUS, V2E
 
 ROOT = Path(__file__).resolve().parent
 PAGES = sorted(p for p in ROOT.rglob("*.html") if ".git" not in p.parts)
@@ -112,28 +112,7 @@ for path, pg in parsed.items():
         if banned in text:
             fail(f"{rel}: illustrative or unverified figure appears: {banned!r}")
 
-# ---- 2. each project page matches its status ---------------------------
-for p in PROJECTS:
-    path = ROOT / "projects" / p["slug"] / "index.html"
-    pg = parsed[path]
-    text = " ".join(" ".join(pg.text).split())
-    label = STATUS[p["status"]][0]
-    if label not in text:
-        fail(f"{p['slug']}: status label missing")
-    if p["status"] == "design":
-        for must in ("No measured result yet", "Not runnable yet", "Design diagram"):
-            if must not in text:
-                fail(f"{p['slug']}: design page must say {must!r}")
-        for must_not in ("Evidence ledger", "Demo</h2>"):
-            if must_not in path.read_text(encoding="utf-8"):
-                fail(f"{p['slug']}: design page must not show {must_not!r}")
-    words = len(re.sub(r"<[^>]+>", " ", p["how"]).split())
-    if words > 150:
-        fail(f"{p['slug']}: 'How it works' prose is {words} words (limit 150)")
-    if not 3 <= len(p["skills"]) <= 5:
-        fail(f"{p['slug']}: skills list must have three to five terms")
-
-# ---- 2b. Voice-to-eMDR pages match the imported site export ------------
+# ---- 2. Voice-to-eMDR pages match the imported site export -------------
 # Every line of each imported page.md must appear on its rendered page, so nothing
 # is dropped or reworded; only the Links block may lose lines for addresses that
 # are not on the verified list.
@@ -169,6 +148,18 @@ for entry in json.loads((V2E_DIR / "index.json").read_text(encoding="utf-8")):
         line = line[2:] if line.startswith("- ") else line
         if flat(line) not in text:
             fail(f"voice-to-emdr/{slug}: text from page.md ({block}) missing: {line[:60]!r}")
+
+# Each capability in V2E["highlights"] appears on the home page and on its module's page,
+# with its evidence line; a number in it must cite a ledger row.
+home_text = flat("".join(parsed[ROOT / "index.html"].text))
+for h in V2E["highlights"]:
+    page_path = ROOT / "projects" / "voice-to-emdr" / h["module"] / "index.html"
+    page_text = flat("".join(parsed[page_path].text)) if page_path in parsed else ""
+    for where, text in (("home", home_text), (h["module"], page_text)):
+        if h["name"] not in text or flat(h["evidence"]) not in text:
+            fail(f"highlight {h['name']!r} or its evidence missing on {where}")
+    if re.search(r"\d\.\d", h["text"] + h["evidence"]) and not re.search(r"[A-Z]{2}-L\d{3}", h["evidence"]):
+        fail(f"highlight {h['name']!r}: a number without a ledger row")
 
 # ---- 3. colour contrast (WCAG 2.x) -------------------------------------
 css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
