@@ -29,7 +29,7 @@ SITE = {
     "availability": "Based in India, working remotely. Looking for senior remote roles.",
     # Draft wording. The owner approves it by publishing, or edits it here first.
     "ai_note": "AI agents wrote this site's code and text under my direction and review.",
-    "updated": "2026-11-30",
+    "updated": "2026-12-02",
     "email": "",                             # left off the site on purpose
     "linkedin_url": "https://www.linkedin.com/in/techshamiks/",
     "resume_path": "assets/resume.pdf",       # CV with phone and email removed
@@ -105,6 +105,24 @@ REFS = {
     "github-profile": ("GitHub profile", "https://github.com/techshamiks555"),
     # Supplied by the owner on 2026-11-30. Not opened by the build: LinkedIn requires sign-in.
     "linkedin": ("LinkedIn profile", "https://www.linkedin.com/in/techshamiks/"),
+    # --- Voice-to-eMDR. Opened 2026-12-02: the repository; each folder and file below was
+    # checked on its main branch at commit e0989e7 (the remote head on that date).
+    "v2e-repo": ("Voice-to-eMDR repository", "https://github.com/techshamiks555/voice-to-emdr"),
+    "v2e-product-folder": ("Voice-to-eMDR folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/product"),
+    "v2e-product-demo": ("Voice-to-eMDR demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/product/demo/demo.cast"),
+    "v2e-ontology-studio-folder": ("Ontology Studio folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/ontology-studio"),
+    "v2e-ontology-studio-demo": ("Ontology Studio demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/ontology-studio/demo/demo.cast"),
+    "v2e-finetune-eval-folder": ("Fine-Tune and Eval folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/finetune-eval"),
+    "v2e-finetune-eval-demo": ("Fine-Tune and Eval demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/finetune-eval/demo/demo.cast"),
+    "v2e-agent-harness-folder": ("Agent Harness folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/agent-harness"),
+    "v2e-agent-harness-demo": ("Agent Harness demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/agent-harness/demo/demo.cast"),
+    "v2e-enterprise-sandbox-folder": ("Enterprise Sandbox folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/enterprise-sandbox"),
+    "v2e-enterprise-sandbox-demo": ("Enterprise Sandbox demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/enterprise-sandbox/demo/demo.cast"),
+    "v2e-voice-intake-folder": ("Voice Intake folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/voice-intake"),
+    "v2e-voice-intake-demo": ("Voice Intake demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/voice-intake/demo/demo.cast"),
+    "v2e-release-gate-folder": ("Release Gate folder", "https://github.com/techshamiks555/voice-to-emdr/tree/main/release-gate"),
+    "v2e-release-gate-demo": ("Release Gate demo recording", "https://github.com/techshamiks555/voice-to-emdr/blob/main/release-gate/demo/demo.cast"),
+    "v2e-workbench-video": ("Workbench walk-through video", "https://github.com/techshamiks555/voice-to-emdr/blob/main/product/demo/workbench.webm"),
 }
 
 
@@ -645,3 +663,58 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
                 'year': '2025'},
                {'degree': 'MSc (Computer Science)', 'school': 'University of Canterbury', 'year': '2017'},
                {'degree': 'BE (Electronics)', 'school': 'Shivaji University', 'year': '2006'}]}
+
+
+# --------------------------------------------------------------------------
+# Voice-to-eMDR, the published repository. Each module's page comes unchanged from
+# imports/voice-to-emdr/ (the repository's own site export, see SOURCE.md); the words
+# below frame it on the home page and are taken from the repository's README.
+# --------------------------------------------------------------------------
+V2E = {
+    "name": "Voice-to-eMDR",
+    "repo": "v2e-repo",                       # key in REFS
+    "commit": "e0989e7",
+    "imported": "2026-12-02",
+    "summary": (
+        "A regulatory intake and triage prototype for medical-device complaints, built from six "
+        "self-contained modules and three core packages."
+    ),
+    "tagline": "The LLM proposes, deterministic code decides, a human signs.",
+    "disclaimer": (
+        "A demonstration on synthetic data: not a medical device and not a regulatory submission tool. "
+        "Nothing is sent to the FDA or any other regulator; the eMDR gateway is a local mock."
+    ),
+    # Second figure beside the headline, from the product page's evals block (ledger rows VE-L002, VE-L020).
+    "context": (
+        "On the same sweep, triage matched the card in 0.625 [0.532, 0.7117] of calls (VE-L002), "
+        "and every disagreement went to a person (VE-L020)."
+    ),
+    "authorship": (
+        "Built with AI coding agents under my direction and review. I set the design, the evaluation "
+        "method and the acceptance checks, and I answer for every published number."
+    ),
+    # The README's business view, step by step: (step, who does it).
+    "flow": [
+        ("A caller reports a device problem (synthetic in this build)", "caller"),
+        ("AI intake asks the planner's follow-up questions", "AI"),
+        ("Each fact is drafted with proof: the caller's words and times", "AI"),
+        ("Rules decide urgency and deadline", "rules"),
+        ("A person reviews and signs", "human"),
+        ("eMDR draft to a local mock gateway only", "mock"),
+    ],
+    # Module order and one-line summaries, from the README's module table (numbers left to the claims).
+    "modules": [
+        ("ontology-studio", "Build, edit and search the device-problem ontology: SKOS, OWL, SHACL, SPARQL; "
+                            "RAG, GraphRAG, HyperGraphRAG."),
+        ("finetune-eval", "Judge validation against MT-Bench human votes, a preference-data audit and a coding "
+                          "eval; QLoRA, DPO, GRPO and CAFT scripts written, not run (no GPU)."),
+        ("agent-harness", "Plain-code ReAct loop with pre-call checks, an MCP host, an OpenAI-compatible "
+                          "gateway, a locked tool sandbox and AgentRx-category triage."),
+        ("enterprise-sandbox", "A synthetic legacy enterprise, a Quality Workbench with fail-closed export, and "
+                               "an RL environment with a training verifier and a stricter hidden check."),
+        ("voice-intake", "A fixed-words call loop with planner-driven questions, extraction grounded against "
+                         "the transcript and word timings, Piper speech and faster-whisper transcription."),
+        ("release-gate", "An eval-manifest gate with paired tests, SLO and governance rules; replayable "
+                         "decisions, a canary with automatic rollback and signed promotion."),
+    ],
+}

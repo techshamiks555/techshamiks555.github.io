@@ -1,0 +1,51 @@
+[
+  {
+    "claim": "LLM-routed retrieval reached recall@5 of 0.5641 [0.5256, 0.6026] on 624 deterministic questions over the device-problem ontology and 21 CFR 803 (OS-L020), run 2026-11-20 with nomic-embed-text and llama3.2:3b pinned by digest.",
+    "id": "ontology-studio",
+    "last_updated": "2026-11-22",
+    "name": "Ontology Studio",
+    "status": "Runnable"
+  },
+  {
+    "claim": "As a pairwise judge, qwen3:4b agreed with MT-Bench human votes at Krippendorff's alpha 0.3791 [0.2165, 0.5241] (FE-L007), run 2026-11-21 with qwen3:4b pinned by digest at temperature zero.",
+    "id": "finetune-eval",
+    "last_updated": "2026-11-22",
+    "name": "Fine-Tune and Eval",
+    "status": "Runnable"
+  },
+  {
+    "claim": "All twelve escape probes against the locked tool sandbox were blocked, a share of 1.0 [0.7791, 1.0] (AH-L150), run 2026-11-21 with podman 3.4.4 and no model involved.",
+    "id": "agent-harness",
+    "last_updated": "2026-11-22",
+    "name": "Agent Harness",
+    "status": "Demo on bundled data"
+  },
+  {
+    "claim": "After reward-hack patch RH-001, a scripted policy that ignores SOAP schema drift earns a mean training reward of 0.4778 [0.2518, 0.7518] on the SOAP intake task instead of the full reward the first verifier gave it (ES-L016, against ES-L010), over 9 seeded episodes run 2026-11-20 with deterministic policies (no model).",
+    "id": "enterprise-sandbox",
+    "last_updated": "2026-11-22",
+    "name": "Enterprise Sandbox",
+    "status": "Demo on bundled data"
+  },
+  {
+    "claim": "On 30 synthetic calls with a simulated caller, the extractor and grounding verifier captured 0.7415 [0.6376, 0.8311] of the critical facts on the hidden cards (VI-L001), run 2026-11-22 (re-run under mdrkit 0.1.3; first run 2026-11-21) with qwen3:4b as extractor and llama3.2:3b as caller, both pinned by digest, at temperature zero.",
+    "id": "voice-intake",
+    "last_updated": "2026-11-22",
+    "name": "Voice Intake",
+    "status": "Demo on bundled data"
+  },
+  {
+    "claim": "On frozen ontology-studio search scores, the gate caught a planted 2% net drop in recall@5 in 0.775 [0.7108, 0.8309] of 200 seeded trials while falsely blocking 0.01 [0.0012, 0.0357] of 200 no-effect changes (RG-L002, RG-L009), run 2026-11-21 with deterministic code (no model).",
+    "id": "release-gate",
+    "last_updated": "2026-11-22",
+    "name": "Release Gate",
+    "status": "Runnable"
+  },
+  {
+    "claim": "End to end on seeded synthetic calls with a scripted caller, the rule engine triaged 0 of the 70 reportable calls as not reportable, exact upper bound 0.0419 (VE-L001), run 2026-11-22 with qwen3:4b pinned by digest extracting at temperature zero.",
+    "id": "product",
+    "last_updated": "2026-11-22",
+    "name": "Voice-to-eMDR",
+    "status": "Demo on bundled data"
+  }
+]

@@ -11,9 +11,11 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
+import re
 from pathlib import Path
 
-from content import CV, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS
+from content import CV, LOOP, OPENED, PROJECTS, REFS, SITE, STATUS, V2E
 
 ROOT = Path(__file__).resolve().parent
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
@@ -80,13 +82,13 @@ def page(*, title: str, description: str, body: str, depth: int, path: str, home
         canonical = f'\n<link rel="canonical" href="{esc(url)}">\n<meta property="og:url" content="{esc(url)}">'
     nav = "\n".join(
         f'<li><a href="{index}#{anchor}">{label}</a></li>'
-        for label, anchor in (("About", "about"), ("Experience", "experience"), ("Skills", "skills"), ("Projects", "projects"))
+        for label, anchor in (("About", "about"), ("Skills", "skills"), ("Projects", "projects"), ("Experience", "experience"))
     )
     social = "\n".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in elsewhere_links(up))
     site_links = "\n".join(
         f'<li><a href="{index}#{anchor}">{label}</a></li>'
-        for label, anchor in (("About", "about"), ("Experience", "experience"), ("Skills", "skills"),
-                              ("Projects", "projects"), ("Contact", "contact"))
+        for label, anchor in (("About", "about"), ("Skills", "skills"), ("Projects", "projects"),
+                              ("Experience", "experience"), ("Contact", "contact"))
     )
     main_class = "home" if home else "article container"
     return f"""<!DOCTYPE html>
@@ -158,13 +160,213 @@ def chips(items: list[str], cls: str = "chips") -> str:
     return f'<ul class="{cls}">' + "".join(f"<li>{esc(t)}</li>" for t in items) + "</ul>"
 
 
+# ------------------------------------------------------------ Voice-to-eMDR
+
+V2E_DIR = ROOT / "imports" / "voice-to-emdr"
+LABEL_KEY = {label: key for key, (label, _) in STATUS.items()}
+VERIFIED = {url for _, url in REFS.values()}
+URL_RE = re.compile(r"https?://[^\s<>()]+[^\s<>().,;:]")
+
+
+def v2e_entries() -> list[dict]:
+    """The product and its modules, from the repository's site export, in README order."""
+    order = ["product"] + [m for m, _ in V2E["modules"]]
+    summaries = dict(V2E["modules"])
+    summaries["product"] = f"{V2E['summary']} {V2E['tagline']}"
+    entries = []
+    for slug in order:
+        meta = json.loads((V2E_DIR / slug / "project.json").read_text(encoding="utf-8"))
+        title, blocks = parse_page((V2E_DIR / slug / "page.md").read_text(encoding="utf-8"))
+        meta.update(slug=slug, title=title, blocks=blocks, summary=summaries[slug],
+                    key=LABEL_KEY[meta["status"]],
+                    path="projects/voice-to-emdr/" + ("" if slug == "product" else f"{slug}/"))
+        entries.append(meta)
+    return entries
+
+
+def parse_page(md: str) -> tuple[str, dict[str, str]]:
+    title, current, blocks = "", None, {}
+    for line in md.splitlines():
+        if line.startswith("# "):
+            title = line[2:].strip()
+        elif line.startswith("## "):
+            current = line[3:].strip()
+            blocks[current] = []
+        elif current is not None:
+            blocks[current].append(line)
+    return title, {k: "\n".join(v).strip() for k, v in blocks.items()}
+
+
+def md_inline(text: str) -> str:
+    out = []
+    for part in re.split(r"(`[^`]+`)", text):
+        if part.startswith("`") and part.endswith("`") and len(part) > 1:
+            out.append(f"<code>{esc(part[1:-1])}</code>")
+        else:
+            out.append(esc(part))
+    return "".join(out)
+
+
+def md_blocks(text: str) -> str:
+    """Paragraphs, bullet lists and fenced code: all the page.md files use."""
+    out, para, items, code = [], [], [], None
+
+    def flush() -> None:
+        if para:
+            out.append(f"<p>{md_inline(' '.join(para))}</p>")
+            para.clear()
+        if items:
+            out.append("<ul>" + "".join(f"<li>{md_inline(i)}</li>" for i in items) + "</ul>")
+            items.clear()
+
+    for line in text.splitlines():
+        if code is not None:
+            if line.startswith("```"):
+                out.append('<pre class="code"><code>' + esc("\n".join(code)) + "</code></pre>")
+                code = None
+            else:
+                code.append(line)
+        elif line.startswith("```"):
+            flush()
+            code = []
+        elif line.startswith("- "):
+            if para:
+                flush()
+            items.append(line[2:].strip())
+        elif not line.strip():
+            flush()
+        else:
+            para.append(line.strip())
+    flush()
+    return "\n".join(out)
+
+
+def v2e_links(e: dict, up: str) -> str:
+    """The page's Links block as links. A line whose address is not on the verified list
+    (a repository that does not exist yet) is left out, not mocked."""
+    links = []
+    for line in e["blocks"].get("Links", "").splitlines():
+        if not line.startswith("- "):
+            continue
+        label, _, url = line[2:].partition(": ")
+        url = url.strip()
+        if url in VERIFIED:
+            links.append((label.strip(), url))
+    links.insert(0, ("Voice-to-eMDR repository", REFS[V2E["repo"]][1]))
+    if e["slug"] == "product":
+        links.append(("Workbench walk-through video", REFS["v2e-workbench-video"][1]))
+    items = "\n".join(f'<li><a href="{esc(u)}">{esc(t)}</a></li>' for t, u in links)
+    return f'<ul class="refs">\n{items}\n</ul>'
+
+
+def render_v2e_page(e: dict) -> str:
+    depth = e["path"].count("/")
+    up = "../" * depth
+    b = e["blocks"]
+    m = re.match(r"(Runnable|Demo on bundled data|Design \(not built\)), (\d{4}-\d{2}-\d{2})\.\s*(.*)", b["Status"], re.S)
+    label, as_of, status_note = m.group(1), m.group(2), " ".join(m.group(3).split())
+    assert label == e["status"], (e["slug"], label, e["status"])
+
+    back = [f'<a href="{up}index.html#projects">All projects</a>']
+    if e["slug"] != "product":
+        back.append('<a href="../index.html">Voice-to-eMDR</a>')
+    video = ""
+    if e["slug"] == "product":
+        src = f"{up}imports/voice-to-emdr/product/workbench.webm"
+        video = f"""
+<figure class="video">
+<video controls muted playsinline preload="metadata" width="800" height="562" src="{src}">
+<a href="{esc(REFS['v2e-workbench-video'][1])}">Workbench walk-through video</a>
+</video>
+<figcaption>The Workbench walk-through recorded by the repository's demo script: a synthetic case, a scripted fixture signer and the local eMDR mock.</figcaption>
+</figure>"""
+
+    sections = []
+    for heading, anchor in (("Demo", "demo"), ("How it works", "how"), ("Evals, serving and agents", "evals"),
+                            ("Built on", "built-on"), ("Evidence ledger", "evidence"),
+                            ("What went wrong", "what-went-wrong"), ("Skills shown", "skills")):
+        if b.get(heading):
+            extra = video if heading == "Demo" else ""
+            sections.append(f'<h2 id="{anchor}">{heading}</h2>\n<div class="prose">\n{md_blocks(b[heading])}\n</div>{extra}')
+
+    body = f"""<div class="page-top">
+<p class="back">{" · ".join(back)}</p>
+<h1>{esc(e["title"])}</h1>
+<p class="lede">{esc(e["summary"])}</p>
+</div>
+
+<dl class="ledger">
+<dt>Status</dt>
+<dd>{status_label(e["key"])}<span class="when">as of <time datetime="{as_of}">{long_date(as_of)}</time></span><p class="status-note">{md_inline(status_note)}</p></dd>
+<dt>Claim</dt>
+<dd><p>{md_inline(" ".join(b["Claim"].split()))}</p></dd>
+<dt>Run it</dt>
+<dd>{md_blocks(b["Run it"])}</dd>
+</dl>
+
+{chr(10).join(sections)}
+
+<h2 id="links">Links</h2>
+{v2e_links(e, up)}
+<p class="note">Imported unchanged from the repository's site export at commit <code>{esc(V2E["commit"])}</code> on {long_date(V2E["imported"])}. Every number cites a row in the module's evidence ledger, with its raw result file, run date, pinned model snapshot and interval.</p>
+"""
+    return page(
+        title=f"{e['title']}: {e['status']} | {brand()}",
+        description=e["summary"],
+        body=body,
+        depth=depth,
+        path=e["path"],
+    )
+
+
+def render_v2e_home(entries: list[dict]) -> str:
+    product, modules = entries[0], entries[1:]
+    tag_class = {"AI": "flow-tag flow-tag--ai", "human": "flow-tag flow-tag--human"}
+    flow = "".join(
+        f'<li>{esc(step)}<span class="{tag_class.get(who, "flow-tag")}">{esc(who)}</span></li>' for step, who in V2E["flow"]
+    )
+    cards = []
+    for n, e in enumerate(modules, 1):
+        cards.append(f"""<li class="module-card">
+<p class="project-num">{n:02d}</p>
+<h4><a href="{e["path"]}index.html">{esc(e["title"])}</a></h4>
+{status_label(e["key"])}
+<p class="module-summary">{esc(e["summary"])}</p>
+<p class="module-claim"><span>Claim</span>{esc(e["claim"])}</p>
+<p class="links"><a class="text-link" href="{e["path"]}index.html">Read more {icon("arrow")}</a></p>
+</li>""")
+    repo = REFS[V2E["repo"]][1]
+    return f"""<article class="feature">
+<div class="feature-copy">
+<p class="project-num">The product</p>
+<h3 class="project-title"><a href="{product["path"]}index.html">{esc(product["title"])}</a></h3>
+{status_label(product["key"])}
+<p class="project-claim">{esc(product["claim"])} {esc(V2E["context"])}</p>
+<p class="feature-note">{esc(V2E["disclaimer"])}</p>
+<p class="feature-note">{esc(V2E["authorship"])}</p>
+<p class="links"><a class="text-link" href="{product["path"]}index.html">Read the project page {icon("arrow")}</a> <a class="text-link" href="{esc(repo)}">Repository {icon("out")}</a></p>
+</div>
+<div class="project-visual is-built" aria-hidden="true">
+<p class="window-bar"><span></span><span></span><span></span><em>voice-to-emdr</em></p>
+<ol class="mini-flow">{flow}</ol>
+<p class="window-caption">The README's business view: only a person can sign.</p>
+</div>
+</article>
+
+<h3 class="sub-title">The six modules</h3>
+<ol class="module-grid">
+{chr(10).join(cards)}
+</ol>
+<p class="note">Each claim cites a row in that module's evidence ledger, with its raw result file, run date, pinned model snapshot and interval. Imported from the repository's site export at commit <code>{esc(V2E["commit"])}</code>.</p>"""
+
+
 def render_home() -> str:
     statuses = {p["status"] for p in PROJECTS}
     if statuses == {"design"}:
         standing = (
             f"<p><strong>Where this stands on {long_date(SITE['updated'])}.</strong> "
-            "All five projects are designs. Nothing is built and nothing is measured, so no page here "
-            "shows a result. Each project page says what will be measured and what already exists elsewhere.</p>"
+            "All five are designs. Nothing in them is built or measured, so their pages show no result. "
+            "Each says what will be measured and what already exists elsewhere.</p>"
         )
     else:
         counts = ", ".join(
@@ -224,6 +426,10 @@ def render_home() -> str:
         org = r["company"] + (f" · Client: {r['client']}" if r.get("client") else "")
         when = r["dates"] + (f" · {r['place']}" if r.get("place") else "")
         points = "".join(f"<li>{esc(x)}</li>" for x in r["points"])
+        code_link = ""
+        if r["company"] == "Independent Research":
+            code_link = (f'\n<p class="role-link"><a class="text-link" href="projects/voice-to-emdr/index.html">'
+                         f'The code: {esc(V2E["name"])} {icon("arrow")}</a></p>')
         roles.append(
             f"""<li class="role">
 <span class="role-mark" aria-hidden="true">{esc(initials(r.get("client") or r["company"]))}</span>
@@ -232,7 +438,7 @@ def render_home() -> str:
 <h3 class="role-title">{esc(r["role"])}</h3>
 <p class="role-org">{esc(org)}</p>
 <ul class="role-points">{points}</ul>
-{chips(r["tags"], "chips chips--quiet")}
+{chips(r["tags"], "chips chips--quiet")}{code_link}
 </article>
 </li>"""
         )
@@ -256,6 +462,7 @@ def render_home() -> str:
 
     current = CV["experience"][0]
     edu0 = CV["education"][0]
+    v2e = v2e_entries()
 
     body = f"""<section class="hero" aria-labelledby="hero-title">
 <div class="container hero-inner">
@@ -304,21 +511,7 @@ def render_home() -> str:
 </div>
 </section>
 
-<section id="experience" class="section section-alt" aria-labelledby="experience-title">
-<div class="container">
-<p class="eyebrow">Experience</p>
-<h2 id="experience-title" class="section-title">12+ years of shipping systems at <mark>enterprise scale</mark>.</h2>
-<ol class="timeline">
-{chr(10).join(roles)}
-</ol>
-<h3 id="education" class="sub-title">Education</h3>
-<ul class="edu-grid">
-{education}
-</ul>
-</div>
-</section>
-
-<section id="skills" class="section" aria-labelledby="skills-title">
+<section id="skills" class="section section-alt" aria-labelledby="skills-title">
 <div class="container">
 <p class="eyebrow">Skills</p>
 <h2 id="skills-title" class="section-title">GenAI on top of solid <mark>distributed systems</mark>.</h2>
@@ -330,8 +523,14 @@ def render_home() -> str:
 
 <section id="projects" class="section section-dark" aria-labelledby="projects-title">
 <div class="container">
-<p class="eyebrow">Projects · {esc(SITE["headline"])}</p>
-<h2 id="projects-title" class="section-title">Five designs, <mark>one loop</mark>.</h2>
+<p class="eyebrow">Projects · Built and published</p>
+<h2 id="projects-title" class="section-title">Six modules, <mark>one product</mark>.</h2>
+<p class="section-lede">{esc(V2E["name"])}: {esc(V2E["summary"][0].lower() + V2E["summary"][1:])} {esc(V2E["tagline"])}</p>
+{render_v2e_home(v2e)}
+
+<div class="designs">
+<p class="eyebrow">Designs · {esc(SITE["headline"])}</p>
+<h3 id="designs" class="designs-title">Five designs, <mark>not built yet</mark>.</h3>
 <p class="section-lede">{esc(SITE["positioning"])}</p>
 <div class="standing">
 {standing}
@@ -346,14 +545,29 @@ def render_home() -> str:
 {loop_items}
 </ol>
 <p class="loop-note">Training signal from step 5 feeds the next deployment in step 1.</p>
-<h3 class="sub-title">Projects, in build order</h3>
+<h3 class="sub-title">Designs, in build order</h3>
 <ol class="projects">
 {chr(10).join(cards)}
 </ol>
 </div>
+</div>
 </section>
 
-<section id="contact" class="section" aria-labelledby="contact-title">
+<section id="experience" class="section" aria-labelledby="experience-title">
+<div class="container">
+<p class="eyebrow">Experience</p>
+<h2 id="experience-title" class="section-title one-line">12+ years of shipping systems at <mark>enterprise scale</mark>.</h2>
+<ol class="timeline">
+{chr(10).join(roles)}
+</ol>
+<h3 id="education" class="sub-title">Education</h3>
+<ul class="edu-grid">
+{education}
+</ul>
+</div>
+</section>
+
+<section id="contact" class="section section-alt" aria-labelledby="contact-title">
 <div class="container contact">
 <p class="eyebrow">Contact</p>
 <h2 id="contact-title" class="section-title">Let's <mark>talk</mark>.</h2>
@@ -502,6 +716,8 @@ def main() -> None:
     write("index.html", render_home())
     for p in PROJECTS:
         write(f"projects/{p['slug']}/index.html", render_project(p))
+    for e in v2e_entries():
+        write(f"{e['path']}index.html", render_v2e_page(e))
     (ROOT / ".nojekyll").touch()
 
 

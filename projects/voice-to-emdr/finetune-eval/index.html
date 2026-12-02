@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-Tune and Eval: Runnable | Shamik Santra</title>
+<meta name="description" content="Judge validation against MT-Bench human votes, a preference-data audit and a coding eval; QLoRA, DPO, GRPO and CAFT scripts written, not run (no GPU).">
+<meta name="author" content="Shamik Santra">
+<meta name="theme-color" content="#faf6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c18" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fine-Tune and Eval: Runnable | Shamik Santra">
+<meta property="og:description" content="Judge validation against MT-Bench human votes, a preference-data audit and a coding eval; QLoRA, DPO, GRPO and CAFT scripts written, not run (no GPU).">
+<link rel="canonical" href="https://techshamiks555.github.io/projects/voice-to-emdr/finetune-eval/">
+<meta property="og:url" content="https://techshamiks555.github.io/projects/voice-to-emdr/finetune-eval/">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="preload" href="../../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="container nav-bar">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SS</span><span class="brand-name">Shamik Santra</span></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a href="../../../index.html#about">About</a></li>
+<li><a href="../../../index.html#skills">Skills</a></li>
+<li><a href="../../../index.html#projects">Projects</a></li>
+<li><a href="../../../index.html#experience">Experience</a></li>
+</ul>
+</nav>
+<a class="btn btn-accent nav-cta" href="../../../index.html#contact">Get in touch</a>
+</div>
+</header>
+<main id="main" class="article container">
+<div class="page-top">
+<p class="back"><a href="../../../index.html#projects">All projects</a> · <a href="../index.html">Voice-to-eMDR</a></p>
+<h1>Fine-Tune and Eval</h1>
+<p class="lede">Judge validation against MT-Bench human votes, a preference-data audit and a coding eval; QLoRA, DPO, GRPO and CAFT scripts written, not run (no GPU).</p>
+</div>
+
+<dl class="ledger">
+<dt>Status</dt>
+<dd><span class="status status--runnable">Runnable</span><span class="when">as of <time datetime="2026-11-22">22 November 2026</time></span><p class="status-note">Evaluation and serving reports regenerate offline; training scripts are written and smoke-tested, not run (no CUDA GPU in this build). Part of the Voice-to-eMDR demonstration: not a medical device; nothing is sent to any regulator.</p></dd>
+<dt>Claim</dt>
+<dd><p>As a pairwise judge, qwen3:4b agreed with MT-Bench human votes at Krippendorff&#x27;s alpha 0.3791 [0.2165, 0.5241] (FE-L007), run 2026-11-21 with qwen3:4b pinned by digest at temperature zero.</p></dd>
+<dt>Run it</dt>
+<dd><pre class="code"><code>uv sync
+uv run fe-eval ledger
+uv run fe-eval replay-judge --judge qwen3-4b --items 2
+uv run pytest -q</code></pre></dd>
+</dl>
+
+<h2 id="demo">Demo</h2>
+<div class="prose">
+<p><code>demo/demo.cast</code> (asciinema), recorded from <code>demo/demo.sh</code>: judge items replayed from the committed cache for both judge families with their verdicts checked against the raw file, then the coding and serving report rebuilt from the raw files.</p>
+</div>
+<h2 id="how">How it works</h2>
+<div class="prose">
+<p>Judge validation on a stratified, seeded MT-Bench sample: each pinned judge sees both answer orders, three runs at temperature zero, scored with Gwet&#x27;s AC2 and Krippendorff&#x27;s alpha against human votes, with position, length and format probes. A preference-data audit before any DPO run. A coding eval on scrubbed openFDA reports with silver IMDRF codes and twenty retrieved candidates, where every served configuration is scored before its latency is reported. Training scripts (QLoRA SFT, reward model, DPO, GRPO, CAFT) for a GPU.</p>
+</div>
+<h2 id="evals">Evals, serving and agents</h2>
+<div class="prose">
+<p>Evals: qwen3:4b as judge AC2 0.3833 [0.2299, 0.5337] (FE-L006) and alpha 0.3791 [0.2165, 0.5241] (FE-L007); llama3.2:3b AC2 0.4496 [0.3222, 0.5711] (FE-L001); GPT-4&#x27;s published verdicts AC2 0.5408 [0.402, 0.6738] (FE-L014). Coding with structured output: qwen3:4b hierarchical micro-F1 0.3622 [0.2597, 0.4611] (FE-L123), a paired gain over retrieval top-1 of 0.1122 [0.0286, 0.2] (FE-L126); qwen3:8b 0.4473 [0.3319, 0.5625] (FE-L130), gain 0.0943 [-0.0071, 0.1971] (FE-L133). Serving: qwen3:4b structured p50 990.3 ms per report on the laptop CPU (FE-L127); qwen3:8b p50 2665.6 ms (FE-L134). Agents: none run here; GRPO on the coding task is scripted for a GPU.</p>
+</div>
+<h2 id="built-on">Built on</h2>
+<div class="prose">
+<p>MT-Bench human judgments (CC BY 4.0); openFDA device reports (public domain); IMDRF code identifiers from ontology-studio release 0.1.0; Gwet&#x27;s AC2, Krippendorff&#x27;s alpha; LoRA, QLoRA, DPO, GRPO, concept ablation fine-tuning; TRL. Closest tool: FastChat&#x27;s llm_judge (same position-swap idea); this module adds chance-corrected agreement with intervals, the preference audit and speed tied to quality on a domain task.</p>
+</div>
+<h2 id="evidence">Evidence ledger</h2>
+<div class="prose">
+<p><code>ledger/ledger.jsonl</code>: FE-L001 to FE-L014 (judges), FE-L100 to FE-L136 (coding and serving), FE-L200 and FE-L201 (CAFT precondition), FE-L300 to FE-L325 (preference audits).</p>
+</div>
+<h2 id="what-went-wrong">What went wrong</h2>
+<div class="prose">
+<p>The first long coding job failed in a second on a data path once the module had its own data folder; fixed and rerun. qwen3:4b in free-form mode never produced parseable JSON (FE-L116): it reasons in prose and hits the token cap, which is why structured output is used. The llama3.2:3b structured run was interrupted by a machine outage; its latency rows mix two sessions and are not compared.</p>
+</div>
+<h2 id="skills">Skills shown</h2>
+<div class="prose">
+<p>LLM-as-judge, evaluation frameworks, rubrics, structured output.</p>
+<p>Scripted, not run (no GPU in this build): parameter-efficient fine-tuning, preference optimization, GRPO, concept ablation fine-tuning (the CAFT precondition check did run).</p>
+</div>
+
+<h2 id="links">Links</h2>
+<ul class="refs">
+<li><a href="https://github.com/techshamiks555/voice-to-emdr">Voice-to-eMDR repository</a></li>
+<li><a href="https://github.com/techshamiks555/voice-to-emdr/tree/main/finetune-eval">Umbrella folder</a></li>
+<li><a href="https://github.com/techshamiks555/voice-to-emdr/blob/main/finetune-eval/demo/demo.cast">Demo recording</a></li>
+</ul>
+<p class="note">Imported unchanged from the repository's site export at commit <code>e0989e7</code> on 2 December 2026. Every number cites a row in the module's evidence ledger, with its raw result file, run date, pinned model snapshot and interval.</p>
+
+</main>
+<footer class="site-foot">
+<div class="container foot-grid">
+<div class="foot-brand">
+<p class="foot-name">Shamik Santra</p>
+<p>AI System Builder | GenAI | LLM | RAG | Python | Java | NextJS | Microservices</p>
+<p>Mumbai, India · Remote (Worldwide)</p>
+</div>
+<div>
+<p class="foot-head">Elsewhere</p>
+<ul>
+<li><a href="https://www.linkedin.com/in/techshamiks/">LinkedIn</a></li>
+<li><a href="https://github.com/techshamiks555">GitHub</a></li>
+<li><a href="../../../assets/resume.pdf">Résumé (PDF)</a></li>
+</ul>
+</div>
+<div>
+<p class="foot-head">Site</p>
+<ul>
+<li><a href="../../../index.html#about">About</a></li>
+<li><a href="../../../index.html#skills">Skills</a></li>
+<li><a href="../../../index.html#projects">Projects</a></li>
+<li><a href="../../../index.html#experience">Experience</a></li>
+<li><a href="../../../index.html#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="container foot-base">
+<p>AI agents wrote this site&#x27;s code and text under my direction and review.</p>
+<p>Last updated <time datetime="2026-12-02">2 December 2026</time>.</p>
+</div>
+</footer>
+</body>
+</html>

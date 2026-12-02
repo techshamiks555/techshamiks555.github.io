@@ -1,8 +1,8 @@
 # Shamik Santra · Portfolio
 
-Status: **Design (not built)** for all five projects, as of 30 November 2026.
+Status as of 2 December 2026: Voice-to-eMDR is **Demo on bundled data** (three modules **Runnable**, three **Demo on bundled data**); the five designs are **Design (not built)**.
 
-This repository holds a static site: a home page built from the owner's CV (about, experience, skills, education, contact), and five project summaries. The look follows a warm editorial portfolio style: off-white canvas, heavy Inter headings, a cyan accent and a mustard highlighter, with light and dark themes that follow the system setting. It shows each project at its true status. Today that means five designs, no measured results, no demos and no project repositories.
+This repository holds a static site: a home page built from the owner's CV, in the order about, skills, projects, experience and education, contact; pages for Voice-to-eMDR and its six modules, imported from that repository's site export; and five design summaries. The look follows a warm editorial portfolio style: off-white canvas, heavy Inter headings, a cyan accent and a mustard highlighter, with light and dark themes that follow the system setting. It shows each project at its true status: every Voice-to-eMDR number cites a ledger row in that repository, and the five designs show no result because none exists yet.
 
 AI agents wrote this site's code and text under the owner's direction and review.
 
@@ -10,16 +10,20 @@ AI agents wrote this site's code and text under the owner's direction and review
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home: hero, about, experience and education, skills, the five-step loop, five project summaries, contact |
-| `projects/<name>/index.html` | One page per project, all on the same template |
+| `index.html` | Home: hero, about, skills, projects (Voice-to-eMDR and its six modules, then the five designs and their loop), experience and education, contact |
+| `projects/<name>/index.html` | One page per design, all on the same template |
+| `projects/voice-to-emdr/` | Voice-to-eMDR and one page per module, rendered from `imports/voice-to-emdr/` |
+| `imports/voice-to-emdr/` | The Voice-to-eMDR site export and Workbench video, copied unchanged (see its `SOURCE.md`; AGPL-3.0-or-later) |
 | `assets/site.css` | The only stylesheet. No JavaScript, no trackers, no forms |
 | `assets/fonts/` | Inter (variable, latin), self-hosted, with its SIL Open Font License |
 | `assets/resume.pdf` | The CV, with phone number and email removed |
 | `content.py` | Every word and every external link on the site, including the CV content (`CV`) |
-| `build.py` | Generates the pages from `content.py` |
+| `build.py` | Generates the pages from `content.py` and `imports/` |
 | `check.py` | Publishing checks |
 
-The five projects, in build order: Context P&L, Judge Health Check, Preference Dataset Linter, Legacy Integration Sandbox, Agent Trace Triage.
+The six Voice-to-eMDR modules: Ontology Studio, Fine-Tune and Eval, Agent Harness, Enterprise Sandbox, Voice Intake, Release Gate.
+
+The five designs, in build order: Context P&L, Judge Health Check, Preference Dataset Linter, Legacy Integration Sandbox, Agent Trace Triage.
 
 ## Publish it on GitHub Pages
 
@@ -47,7 +51,7 @@ Still open at the top of `content.py`:
 - `email` is left empty on purpose, so no address appears on the site.
 - `ai_note`, if the authorship wording should read differently.
 
-To update the CV content, edit `CV` in `content.py`. To update the résumé download, replace `assets/resume.pdf`.
+To update the CV content, edit `CV` in `content.py`. To update the résumé download, replace `assets/resume.pdf`. To refresh Voice-to-eMDR, copy its new `site-export/` over `imports/voice-to-emdr/` and update the commit in `SOURCE.md` and in `V2E` in `content.py`.
 
 ## Rules the site follows
 
@@ -64,10 +68,12 @@ To update the CV content, edit `CV` in `content.py`. To update the résumé down
 - Each page has one `h1`, a language, a viewport, the AI-authorship note and a last-updated date.
 - No scripts, iframes or forms.
 - A design page says "No measured result yet" and "Not runnable yet" and shows no demo or ledger block.
+- Each Voice-to-eMDR page shows its status label and its claim exactly as exported, and every line of the imported `page.md` appears on it (only Links may drop a line whose address is not verified).
 - "How it works" prose stays within 150 words; each page lists three to five skills.
 - Text and meaningful borders meet WCAG AA contrast in the light and dark schemes.
 
 ## Licences
 
 - Site code and text: see `LICENSE` (The Unlicense, chosen by the owner).
-- Font: Public Sans, under the SIL Open Font License 1.1. See `assets/fonts/OFL.txt`.
+- Font: Inter, under the SIL Open Font License 1.1. See `assets/fonts/OFL.txt`.
+- `imports/voice-to-emdr/`: AGPL-3.0-or-later, the licence of the source repository. Not covered by `LICENSE`.

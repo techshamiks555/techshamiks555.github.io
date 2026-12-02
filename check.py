@@ -9,6 +9,7 @@ external links, readable without JavaScript, WCAG AA contrast.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -131,6 +132,43 @@ for p in PROJECTS:
         fail(f"{p['slug']}: 'How it works' prose is {words} words (limit 150)")
     if not 3 <= len(p["skills"]) <= 5:
         fail(f"{p['slug']}: skills list must have three to five terms")
+
+# ---- 2b. Voice-to-eMDR pages match the imported site export ------------
+# Every line of each imported page.md must appear on its rendered page, so nothing
+# is dropped or reworded; only the Links block may lose lines for addresses that
+# are not on the verified list.
+V2E_DIR = ROOT / "imports" / "voice-to-emdr"
+LABELS = {label for label, _ in STATUS.values()}
+
+
+def flat(text: str) -> str:
+    return " ".join(text.replace("`", "").split())
+
+
+for entry in json.loads((V2E_DIR / "index.json").read_text(encoding="utf-8")):
+    slug = entry["id"]
+    path = ROOT / "projects" / "voice-to-emdr" / ("" if slug == "product" else slug) / "index.html"
+    if path not in parsed:
+        fail(f"voice-to-emdr/{slug}: page missing")
+        continue
+    text = flat("".join(parsed[path].text))   # no separator: inline tags split one sentence
+    if entry["status"] not in LABELS:
+        fail(f"voice-to-emdr/{slug}: status {entry['status']!r} is not one of the three labels")
+    if entry["status"] not in text:
+        fail(f"voice-to-emdr/{slug}: status label missing")
+    if flat(entry["claim"]) not in text:
+        fail(f"voice-to-emdr/{slug}: claim missing or altered")
+    md = (V2E_DIR / slug / "page.md").read_text(encoding="utf-8")
+    block = None
+    for line in md.splitlines():
+        if line.startswith("## "):
+            block = line[3:].strip()
+            continue
+        if not line.strip() or line.startswith(("# ", "```")) or block in ("Status", "Links"):
+            continue
+        line = line[2:] if line.startswith("- ") else line
+        if flat(line) not in text:
+            fail(f"voice-to-emdr/{slug}: text from page.md ({block}) missing: {line[:60]!r}")
 
 # ---- 3. colour contrast (WCAG 2.x) -------------------------------------
 css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")

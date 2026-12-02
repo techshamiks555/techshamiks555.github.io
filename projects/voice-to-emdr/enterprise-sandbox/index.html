@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise Sandbox: Demo on bundled data | Shamik Santra</title>
+<meta name="description" content="A synthetic legacy enterprise, a Quality Workbench with fail-closed export, and an RL environment with a training verifier and a stricter hidden check.">
+<meta name="author" content="Shamik Santra">
+<meta name="theme-color" content="#faf6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1c18" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Enterprise Sandbox: Demo on bundled data | Shamik Santra">
+<meta property="og:description" content="A synthetic legacy enterprise, a Quality Workbench with fail-closed export, and an RL environment with a training verifier and a stricter hidden check.">
+<link rel="canonical" href="https://techshamiks555.github.io/projects/voice-to-emdr/enterprise-sandbox/">
+<meta property="og:url" content="https://techshamiks555.github.io/projects/voice-to-emdr/enterprise-sandbox/">
+<link rel="icon" type="image/svg+xml" href="../../../assets/favicon.svg">
+<link rel="preload" href="../../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+<div class="container nav-bar">
+<a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true">SS</span><span class="brand-name">Shamik Santra</span></a>
+<nav class="site-nav" aria-label="Site">
+<ul>
+<li><a href="../../../index.html#about">About</a></li>
+<li><a href="../../../index.html#skills">Skills</a></li>
+<li><a href="../../../index.html#projects">Projects</a></li>
+<li><a href="../../../index.html#experience">Experience</a></li>
+</ul>
+</nav>
+<a class="btn btn-accent nav-cta" href="../../../index.html#contact">Get in touch</a>
+</div>
+</header>
+<main id="main" class="article container">
+<div class="page-top">
+<p class="back"><a href="../../../index.html#projects">All projects</a> · <a href="../index.html">Voice-to-eMDR</a></p>
+<h1>Enterprise Sandbox</h1>
+<p class="lede">A synthetic legacy enterprise, a Quality Workbench with fail-closed export, and an RL environment with a training verifier and a stricter hidden check.</p>
+</div>
+
+<dl class="ledger">
+<dt>Status</dt>
+<dd><span class="status status--demo">Demo on bundled data</span><span class="when">as of <time datetime="2026-11-22">22 November 2026</time></span><p class="status-note">Part of the Voice-to-eMDR demonstration: all data is synthetic, it is not a medical device, and nothing is sent to any regulator.</p></dd>
+<dt>Claim</dt>
+<dd><p>After reward-hack patch RH-001, a scripted policy that ignores SOAP schema drift earns a mean training reward of 0.4778 [0.2518, 0.7518] on the SOAP intake task instead of the full reward the first verifier gave it (ES-L016, against ES-L010), over 9 seeded episodes run 2026-11-20 with deterministic policies (no model).</p></dd>
+<dt>Run it</dt>
+<dd><pre class="code"><code>uv sync
+uv run sandbox episode --policy naive --task soap_intake --seed 0 --difficulty 2
+uv run sandbox episode --policy oracle --task soap_intake --seed 0 --difficulty 2
+uv run sandbox episode --policy random --task rest_sync --seed 0 --difficulty 1
+uv run sandbox ledger</code></pre></dd>
+</dl>
+
+<h2 id="demo">Demo</h2>
+<div class="prose">
+<p><code>demo/demo.cast</code> (asciinema, about fifteen seconds), recorded from <code>demo/demo.sh</code>: a naive policy loses lot numbers to WSDL drift and fails the hidden check while the oracle passes; a random policy earns nothing; the Workbench tests refuse an unsigned export, a lowered outcome with one approver and a stale login; the ledger regenerates from raw episodes.</p>
+</div>
+<h2 id="how">How it works</h2>
+<div class="prose">
+<p>A seeded synthetic enterprise: SOAP with WSDL drift, REST with a broken cursor, rate limits and outages, MAUDE-style drops with change files, a quality database with cryptic names and an append-only audit table, a sandbox OIDC provider and an eMDR gateway mock. Three tasks with scoped tools, idempotent audited writes and an approval step. A training verifier gives the reward; a stricter hidden check (closed-world state diff, audit integrity, scope, planted-instruction check) is never used as reward. The Quality Workbench shows each field beside its evidence, the rule-derived triage and the audit trail, and refuses export until the current version is signed.</p>
+</div>
+<h2 id="evals">Evals, serving and agents</h2>
+<div class="prose">
+<p>Evals: oracle hidden-check pass share 1.0 [0.6637, 1.0] per task (ES-L001); random policy reward 0.0 on every task (ES-L026); the naive policy&#x27;s reward fell from the full 1.0 (ES-L010) to 0.4778 [0.2518, 0.7518] (ES-L016) after RH-001. Serving: Workbench case page p95 44.5264 ms with one user (ES-L109) and 304.3465 ms with eight (ES-L112), on the build laptop CPU. Agents: RL environment, MCP server per episode, model and exploit-agent policies; model runs are queued and not reported yet.</p>
+</div>
+<h2 id="built-on">Built on</h2>
+<div class="prose">
+<p>OpenID Connect, PKCE, JWT and MCP; FastAPI, psycopg and recordkit on PostgreSQL. Prior art: EnterpriseBench Corecraft, Agent-Diff (closest: the same state-diff idea), AgenticAI-Supervisor, tau-bench, AgentDojo, MCP-AgentBench; environment libraries OpenEnv and Prime Intellect Verifiers. Differences: legacy faults, two programmatic verifiers with a public hack log, human sign-off on Part 11-style records. Baseline models: qwen3:4b and qwen3:8b (Apache-2.0), llama3.1:8b (Llama 3.1 Community License), local through Ollama; built with Llama.</p>
+</div>
+<h2 id="evidence">Evidence ledger</h2>
+<div class="prose">
+<p><code>ledger/ledger.jsonl</code>: ES-L001 to ES-L030 (baselines by policy and verifier version), ES-L101 to ES-L112 (local load test).</p>
+</div>
+<h2 id="what-went-wrong">What went wrong</h2>
+<div class="prose">
+<p>The first training verifier ignored most fields, so the naive policy earned full reward while failing the hidden check (ES-L010). It was logged as RH-001 and the verifier now compares every expected field (ES-L016). The Compose stack could not be verified on the build host&#x27;s podman.</p>
+</div>
+<h2 id="skills">Skills shown</h2>
+<div class="prose">
+<p>Sandboxed environments, verifiers, MCP servers, human-in-the-loop review, audit trail, electronic signatures, AI governance, AI risk assessment, AI system impact assessment, Statement of Applicability.</p>
+</div>
+
+<h2 id="links">Links</h2>
+<ul class="refs">
+<li><a href="https://github.com/techshamiks555/voice-to-emdr">Voice-to-eMDR repository</a></li>
+<li><a href="https://github.com/techshamiks555/voice-to-emdr/tree/main/enterprise-sandbox">Umbrella folder</a></li>
+<li><a href="https://github.com/techshamiks555/voice-to-emdr/blob/main/enterprise-sandbox/demo/demo.cast">Demo recording</a></li>
+</ul>
+<p class="note">Imported unchanged from the repository's site export at commit <code>e0989e7</code> on 2 December 2026. Every number cites a row in the module's evidence ledger, with its raw result file, run date, pinned model snapshot and interval.</p>
+
+</main>
+<footer class="site-foot">
+<div class="container foot-grid">
+<div class="foot-brand">
+<p class="foot-name">Shamik Santra</p>
+<p>AI System Builder | GenAI | LLM | RAG | Python | Java | NextJS | Microservices</p>
+<p>Mumbai, India · Remote (Worldwide)</p>
+</div>
+<div>
+<p class="foot-head">Elsewhere</p>
+<ul>
+<li><a href="https://www.linkedin.com/in/techshamiks/">LinkedIn</a></li>
+<li><a href="https://github.com/techshamiks555">GitHub</a></li>
+<li><a href="../../../assets/resume.pdf">Résumé (PDF)</a></li>
+</ul>
+</div>
+<div>
+<p class="foot-head">Site</p>
+<ul>
+<li><a href="../../../index.html#about">About</a></li>
+<li><a href="../../../index.html#skills">Skills</a></li>
+<li><a href="../../../index.html#projects">Projects</a></li>
+<li><a href="../../../index.html#experience">Experience</a></li>
+<li><a href="../../../index.html#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+<div class="container foot-base">
+<p>AI agents wrote this site&#x27;s code and text under my direction and review.</p>
+<p>Last updated <time datetime="2026-12-02">2 December 2026</time>.</p>
+</div>
+</footer>
+</body>
+</html>
