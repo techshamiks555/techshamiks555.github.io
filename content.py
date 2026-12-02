@@ -78,17 +78,19 @@ REFS = {
 
 
 # --------------------------------------------------------------------------
-# Résumé content, taken from the owner's CV (November 2026).
+# Résumé content, taken from the owner's CV (Master_Resume, 2 December 2026).
 # --------------------------------------------------------------------------
-CV = {'summary': ['Senior IT professional with 12+ years of experience and expertise in GenAI, RAG, cloud-native '
-             'microservices and real-time data platforms. I have built Java and Spring Boot services for '
-             'Fortune 100 and Fortune 500 companies, including a platform analysing 5TB+ of time-series data '
-             'daily.',
-             'I pivoted to GenAI in 2025 and now build LLM, RAG, LLM evaluation and RLHF systems, after '
-             'completing the Caltech Post Graduate Program in AI and Machine Learning.'],
+CV = {'summary': ['Engineering robust enterprise solutions with 12+ years of experience, specializing in GenAI, '
+             'RAG, cloud-native microservices and real-time data platforms. Proven expertise building '
+             'scalable Java and Spring Boot services for Fortune 100 and Fortune 500 companies, including a '
+             'high-volume platform analysing 5TB+ of time-series data daily.',
+             'Successfully pivoted to GenAI, currently architecting advanced LLM, RAG, LLM Eval and RLHF '
+             'systems following the Caltech Post Graduate Program in AI and Machine Learning.',
+             'Located in the UTC+5:30 time zone and willing to work with significant overlap with US, UK and '
+             'Europe time zones.'],
  'stats': [('12+', 'years building production software'),
            ('5TB+', 'of time-series data analysed daily on a platform I helped build'),
-           ('6', 'GenAI workstreams built since June 2025')],
+           ('6', 'GenAI workstreams built since June 2026')],
  'clients': 'Citi · Intuit · Morgan Stanley',
  'skill_groups': [('GenAI & LLM Engineering',
                    ['Large Language Models (LLMs)',
@@ -145,7 +147,7 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
                     'Argo CD'])],
  'experience': [{'company': 'Independent Research',
                  'role': 'Independent Research Engineer',
-                 'dates': 'June 2025 – Present',
+                 'dates': 'June 2026 – Present',
                  'points': ['Built 6 GenAI workstreams spanning ontology engineering and semantic search, '
                             'LLM fine-tuning and evaluation, harness engineering, enterprise integration, '
                             'conversational AI and MLOps.',
@@ -168,9 +170,9 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
                  'points': ['Collaborated with the Product Owner to build 2 core onboarding capabilities, '
                             'account creation and new-client onboarding, as a new Spring Boot microservices '
                             'suite.',
-                            'Developed Java back-end services processing 5,000+ daily transactions with '
-                            'message queues and lower API response times.',
-                            'Resolved critical production incidents within a 24-hour SLA, minimising '
+                            'Developed Java back-end services with message queues and lower API response '
+                            'times.',
+                            'Resolved critical production incidents within a short time, minimising '
                             'onboarding downtime.',
                             'Delivered Product Owner-approved features end to end across service, data and '
                             'messaging layers.'],
@@ -179,16 +181,17 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
                  'role': 'Senior Lead Software Engineer',
                  'dates': 'July 2023 – July 2025',
                  'client': 'Intuit',
-                 'points': ['Led adoption of IPS Timeseries on Apache Druid and StarRocks, enabling '
+                 'points': ['Led adoption of a time-series project on Apache Druid and StarRocks, enabling '
                             'real-time streaming analytics on 5TB+ of data daily.',
                             'Executed a 2-platform PoC (Druid vs StarRocks) with JMeter performance tests '
                             'and a feature comparison to guide user migration.',
                             'Integrated Microsoft Excel data sync with invoice and report generation, '
-                            'delivering 3 QBO Advanced capabilities on Java and Spring Boot.',
+                            'delivering QuickBooks Online (QBO) Advanced capabilities on Java and Spring '
+                            'Boot.',
                             'Delivered back-end features for 3 Intuit products on AWS and Kubernetes via '
                             'Argo CD, including QuickBooks Desktop Payments.',
                             'Prioritized user-reported defects with the Product Owner, upgraded critical '
-                            'libraries and raised test coverage, reducing security vulnerabilities.'],
+                            'libraries, raised test coverage and reduced security vulnerabilities.'],
                  'tags': ['Apache Druid',
                           'StarRocks',
                           'JMeter',
@@ -201,25 +204,27 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
                  'role': 'Lead Consultant',
                  'dates': 'November 2021 – July 2023',
                  'client': 'Intuit',
-                 'points': ['Spearheaded the Java 11 upgrade and 3 framework upgrades (OMS 3.0, IDPS, JSK) '
-                            'for FDP Tools microservices, improving performance and security.',
+                 'points': ['Spearheaded the Java 11 upgrade and 3 framework upgrades (a messaging solution, '
+                            'a secure key management solution and an internal Java wrapper library) for the '
+                            "project's microservices, improving performance and security.",
                             'Delivered full-stack features across 2 tiers — Spring Boot and Hibernate back '
                             'end, ReactJS front end — tested with Jest and Selenium.',
                             'Won the V-Energizer Award (April 2022) on the recommendation of the Intuit '
                             'client manager.',
                             'Served as Scrum Master: facilitated sprint ceremonies, tracked team metrics, '
-                            'ran peer code reviews and reported KPIs to management.',
-                            'Provided round-the-clock support using PagerDuty and ran RCA/CAPA analysis for '
-                            'incidents as required.'],
+                            'ran peer code reviews and reported KPIs to management weekly, monthly and '
+                            'quarterly.',
+                            'Provided round-the-clock support using PagerDuty and ran rapid RCA/CAPA '
+                            'analysis for incidents as required.'],
                  'tags': ['Java 11', 'Spring Boot', 'Hibernate', 'ReactJS', 'Jest', 'Selenium', 'PagerDuty']},
                 {'company': 'Virtusa',
                  'role': 'Senior Consultant',
                  'dates': 'July 2020 – November 2021',
                  'client': 'Intuit',
-                 'points': ['Developed APIs for FDP Metadata, serving financial institution data to Intuit '
-                            'products, over a 16-month engagement.',
-                            'Raised unit test coverage for FDP Metadata services built on Java/J2EE, Spring '
-                            'and Hibernate.',
+                 'points': ['Developed APIs for a metadata project, serving financial institution data to '
+                            'Intuit products, over a 16-month engagement.',
+                            'Raised unit test coverage for the project, built on Java/J2EE, Spring and '
+                            'Hibernate.',
                             'Closed 2 quality gaps: failing integration tests and open security '
                             'vulnerabilities.'],
                  'tags': ['Java/J2EE', 'Spring', 'Hibernate', 'REST APIs']},
@@ -277,7 +282,6 @@ CV = {'summary': ['Senior IT professional with 12+ years of experience and exper
                 'year': '2025'},
                {'degree': 'MSc (Computer Science)', 'school': 'University of Canterbury', 'year': '2017'},
                {'degree': 'BE (Electronics)', 'school': 'Shivaji University', 'year': '2006'}]}
-
 
 # --------------------------------------------------------------------------
 # Voice-to-eMDR, the published repository. Each module's page comes unchanged from
