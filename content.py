@@ -90,7 +90,7 @@ CV = {'summary': ['Engineering robust enterprise solutions with 12+ years of exp
              'Europe time zones.'],
  'stats': [('12+', 'years building production software'),
            ('5TB+', 'of time-series data analysed daily on a platform I helped build'),
-           ('6', 'GenAI workstreams built since June 2026')],
+           ('6', 'GenAI workstreams, published as one open-source system')],
  'clients': 'Citi · Intuit · Morgan Stanley',
  'skill_groups': [('GenAI & LLM Engineering',
                    ['Large Language Models (LLMs)',

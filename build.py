@@ -155,6 +155,11 @@ def page(*, title: str, description: str, body: str, depth: int, path: str, home
 
 # ---------------------------------------------------------------- home page
 
+def keep_compounds(text: str) -> str:
+    """Keep hyphenated words such as open-source on one line in short labels."""
+    return re.sub(r"\b(\w+(?:-\w+)+)\b", r'<span class="nowrap">\1</span>', text)
+
+
 def chips(items: list[str], cls: str = "chips") -> str:
     return f'<ul class="{cls}">' + "".join(f"<li>{esc(t)}</li>" for t in items) + "</ul>"
 
@@ -417,7 +422,7 @@ def render_home() -> str:
     strip = "".join(f"<li>{esc(t)}</li>" for t in stack)
 
     stats = "\n".join(
-        f'<li><strong>{esc(big)}</strong><span>{esc(small)}</span></li>' for big, small in CV["stats"]
+        f'<li><strong>{esc(big)}</strong><span>{keep_compounds(esc(small))}</span></li>' for big, small in CV["stats"]
     )
 
     roles = []

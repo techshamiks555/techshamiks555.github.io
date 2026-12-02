@@ -241,6 +241,7 @@ code { font-size: 0.9em; background: var(--wash); padding: 0.1em 0.35em; border-
 .stats li { background: var(--card-bg); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-card); }
 .stats strong { display: block; font-size: clamp(2.25rem, 1.8rem + 1.5vw, 3rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; margin-bottom: 0.6rem; }
 .stats span { color: var(--muted); font-size: 0.92rem; line-height: 1.45; display: block; }
+.stats .nowrap { display: inline; white-space: nowrap; }
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr; }
