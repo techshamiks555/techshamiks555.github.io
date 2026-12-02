@@ -514,7 +514,7 @@ def render_home() -> str:
 <section id="skills" class="section section-alt" aria-labelledby="skills-title">
 <div class="container">
 <p class="eyebrow">Skills</p>
-<h2 id="skills-title" class="section-title">GenAI on top of solid <mark>distributed systems</mark>.</h2>
+<h2 id="skills-title" class="section-title one-line">GenAI on top of solid <mark>distributed systems</mark>.</h2>
 <ul class="skill-grid">
 {groups}
 </ul>
